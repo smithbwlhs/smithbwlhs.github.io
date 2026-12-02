@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4-1 Inverse Variation — AAB Topic 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/lesson.css">
+</head>
+<body>
+<div class="layout">
+<nav id="nav" aria-label="Sections">
+  <a class="home" href="../">← All lessons</a>
+  <div class="brand">4-1 Inverse Variation and the Reciprocal Function</div>
+  <div class="sub">AAB · Topic 4: Rational Functions</div>
+  <a href="#map"><span class="n">00</span>Lesson map</a>
+  <a href="#vary"><span class="n">01</span>Direct or inverse?</a>
+  <a href="#k"><span class="n">02</span>Find the constant <i>k</i></a>
+  <a href="#parent"><span class="n">03</span>The graph of <span class="m">1/<i>x</i></span></a>
+  <a href="#shift"><span class="n">04</span>Translations</a>
+  <a href="#read"><span class="n">05</span>Read the asymptotes</a>
+  <a href="#hw"><span class="n">06</span>Homework help</a>
+  <a href="#quiz"><span class="n">07</span>Quick check</a>
+  <a href="#ship"><span class="n">08</span>Before you turn it in</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div>
+    <h1>Inverse Variation and the Reciprocal Function</h1>
+    <p class="lead">When one quantity goes up and the other goes down so that their product stays the same, they vary inversely. This page lets you test tables, find the constant, and move the graph of <span class="m"><i>y</i> = 1/<i>x</i></span> around before you do the homework.</p>
+    <p><strong>Essential question:</strong> How can reciprocal functions model inverse variation?</p>
+  </div>
+  <div class="eq-card">
+    <canvas id="heroCanvas" width="560" height="560" aria-label="Graph of y equals 1 over x with its two asymptotes"></canvas>
+    <div class="cap"><i>y</i> = <span class="frac"><span>1</span><span><i>x</i></span></span></div>
+  </div>
+</section>
+
+<!-- 00 -->
+<section id="map">
+  <h2><span class="n">00</span>Lesson map</h2>
+  <p>Here’s how this page lines up with your notes and the two assignments. Work through the page with your Cornell notes open, then do the assignments.</p>
+  <div class="scroll"><table>
+    <tr><th>Your paper</th><th>What’s on it</th><th>Where this page helps</th></tr>
+    <tr><td>Notes, Example 1</td><td>Is a table an inverse variation?</td><td>01</td></tr>
+    <tr><td>Notes, Example 2 and Try It</td><td>Write the equation, then find <i>y</i></td><td>02</td></tr>
+    <tr><td>Notes, Example 3</td><td>Graph <span class="m"><i>y</i> = 1/<i>x</i></span>, domain, range, asymptotes</td><td>03</td></tr>
+    <tr><td>Notes, Example 4 and Try It</td><td>Translations of the reciprocal function</td><td>04, 05</td></tr>
+    <tr><td>4-1 Additional Practice #1–3, #10</td><td>Direct, inverse, or neither from a table</td><td>01, 06</td></tr>
+    <tr><td>4-1 Additional Practice #4–6, #9</td><td>Find <i>k</i>, write the equation, use it</td><td>02, 06</td></tr>
+    <tr><td>4-1 Additional Practice #7–8</td><td>Graph, asymptotes, domain, range</td><td>03–05, 06</td></tr>
+    <tr><td>Ch 4.1 Graphing Practice #1–6</td><td>Asymptotes, domain, range, then sketch</td><td>04, 05, 06</td></tr>
+  </table></div>
+</section>
+
+<!-- 01 -->
+<section id="vary">
+  <h2><span class="n">01</span>Direct or inverse?</h2>
+  <p>You already know <strong>direct variation</strong> from Algebra 1: <span class="m"><i>y</i> = <i>kx</i></span>. Double <i>x</i> and <i>y</i> doubles. <strong>Inverse variation</strong> works the other way: double <i>x</i> and <i>y</i> is cut in half.</p>
+  <div class="duo">
+    <div class="card">
+      <h4>Direct variation</h4>
+      <div class="big"><i>y</i> = <i>kx</i></div>
+      <p>The <strong>quotient</strong> stays the same: <span class="m"><i>y</i> ÷ <i>x</i> = <i>k</i></span></p>
+      <p class="muted">As <i>x</i> grows, <i>y</i> grows.</p>
+    </div>
+    <div class="card">
+      <h4>Inverse variation</h4>
+      <div class="big"><i>y</i> = <span class="frac"><span><i>k</i></span><span><i>x</i></span></span></div>
+      <p>The <strong>product</strong> stays the same: <span class="m"><i>x</i> · <i>y</i> = <i>k</i></span></p>
+      <p class="muted">As <i>x</i> grows, <i>y</i> shrinks.</p>
+    </div>
+  </div>
+  <p>The number <i>k</i> is the <strong>constant of variation</strong>, and it can’t be 0. To test a table, multiply every pair. If every product is the same number, it’s an inverse variation and that number is <i>k</i>.</p>
+  <div class="callout warn"><p><strong>“Goes down” isn’t enough.</strong> A table where <i>y</i> decreases while <i>x</i> increases is <em>not</em> automatically inverse. Example 1B in your notes goes down by 3 each time, so it’s linear. Only a constant product counts.</p></div>
+
+  <div class="lab">
+    <div class="lab-title">Lab: table detective</div>
+    <p>Pick a table. Decide what you think it is first, then check the products and quotients.</p>
+    <div class="chips" id="tblChips"></div>
+    <div class="scroll"><table class="xy" id="tblShow"></table></div>
+    <div class="row" id="tblGuess">
+      <span class="muted">Your call:</span>
+      <button data-g="inverse">Inverse</button>
+      <button data-g="direct">Direct</button>
+      <button data-g="neither">Neither</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="tblProd">Show <span class="m"><i>x</i> · <i>y</i></span></button>
+      <button id="tblQuot">Show <span class="m"><i>y</i> ÷ <i>x</i></span></button>
+    </div>
+    <div class="explain" id="tblWhy"></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="k">
+  <h2><span class="n">02</span>Find the constant <i>k</i></h2>
+  <p>Every inverse variation problem in this lesson follows the same three steps. One known pair gives you <i>k</i>, and <i>k</i> gives you the equation.</p>
+  <div class="lab">
+    <div class="lab-title">Worked example: notes Example 2</div>
+    <p>In an inverse variation, <span class="m"><i>x</i> = 10</span> when <span class="m"><i>y</i> = 3</span>. Write the equation. Then find <i>y</i> when <span class="m"><i>x</i> = −6</span>.</p>
+    <div class="steps" id="exSteps">
+      <div class="step"><div class="num">1</div><div><strong>Find <i>k</i> by multiplying the pair.</strong><div class="work"><i>k</i> = <i>xy</i> = (10)(3) = 30</div></div></div>
+      <div class="step"><div class="num">2</div><div><strong>Write the equation with that <i>k</i>.</strong><div class="work"><i>y</i> = <span class="frac"><span>30</span><span><i>x</i></span></span></div></div></div>
+      <div class="step"><div class="num">3</div><div><strong>Substitute the new <i>x</i>.</strong><div class="work"><i>y</i> = <span class="frac"><span>30</span><span>−6</span></span> = −5</div></div></div>
+    </div>
+    <div class="row"><button class="primary" id="exNext">Show step 1</button><button id="exReset">Start over</button></div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-title">Lab: your turn</div>
+    <p id="kPrompt"></p>
+    <div class="ans">
+      <label><b>Constant <i>k</i> =</b> <input id="kK" type="text" inputmode="decimal" autocomplete="off" aria-label="k"></label>
+      <label><b>New <i>y</i> =</b> <input id="kY" type="text" inputmode="decimal" autocomplete="off" aria-label="new y"></label>
+    </div>
+    <p class="muted" style="font-size:15px">Fractions like <span class="m">3/4</span> and decimals both work.</p>
+    <div class="row">
+      <button class="primary" id="kCheck">Check</button>
+      <button id="kNew">New problem</button>
+      <button id="kTry">Notes Try It</button>
+    </div>
+    <div class="explain" id="kWhy"></div>
+  </div>
+  <div class="callout"><p><strong>Watch for fractions and decimals.</strong> <i>k</i> doesn’t have to be a whole number. If <span class="m"><i>x</i> = 4</span> and <span class="m"><i>y</i> = 0.2</span>, then <span class="m"><i>k</i> = 0.8</span>, and the equation is <span class="m"><i>y</i> = 0.8/<i>x</i></span>.</p></div>
+</section>
+
+<!-- 03 -->
+<section id="parent">
+  <h2><span class="n">03</span>The graph of <span class="m"><i>y</i> = 1/<i>x</i></span></h2>
+  <p>The simplest inverse variation is <span class="m"><i>y</i> = 1/<i>x</i></span>, called the <strong>reciprocal function</strong>. Its graph is a <strong>hyperbola</strong>: two separate curves, one in Quadrant I and one in Quadrant III.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: walk toward zero</div>
+    <p>Drag the slider (or drag on the graph) to move the point. Watch what happens to <i>y</i> as <i>x</i> gets close to 0, and as <i>x</i> gets very large.</p>
+    <div class="graphlab">
+      <div class="graphbox">
+        <canvas id="pCanvas" width="1040" height="1040" aria-label="Graph of y equals 1 over x with a movable point"></canvas>
+        <div class="legend"><span>the curve</span><span class="asy">asymptote</span></div>
+      </div>
+      <div>
+        <div class="sliders"><label><i>x</i><input type="range" id="pX" min="-8" max="8" step="0.05" value="2"><output id="pXo">2</output></label></div>
+        <div class="readout" id="pRead"></div>
+        <div class="explain" id="pWhy"></div>
+        <div class="chips" style="margin-top:10px">
+          <button data-x="0.1">x = 0.1</button><button data-x="-0.1">x = −0.1</button><button data-x="8">x = 8</button><button data-x="0">x = 0</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Feature</th><th>For <span class="m"><i>y</i> = 1/<i>x</i></span></th><th>Why</th></tr>
+    <tr><td>Undefined at</td><td class="m"><i>x</i> = 0</td><td>You can’t divide by zero.</td></tr>
+    <tr><td>Vertical asymptote</td><td class="m"><i>x</i> = 0</td><td>Near 0, <i>y</i> shoots up or down forever.</td></tr>
+    <tr><td>Horizontal asymptote</td><td class="m"><i>y</i> = 0</td><td>For huge <i>x</i>, <span class="m">1/<i>x</i></span> gets close to 0 but never equals it.</td></tr>
+    <tr><td>Domain</td><td class="m">{<i>x</i> | <i>x</i> ≠ 0}</td><td>Every input except 0.</td></tr>
+    <tr><td>Range</td><td class="m">{<i>y</i> | <i>y</i> ≠ 0}</td><td><span class="m">1/<i>x</i></span> is never 0.</td></tr>
+  </table></div>
+  <p>An <strong>asymptote</strong> is a line the graph gets closer and closer to but never reaches. Draw it as a dashed line. You can also write the domain as <span class="m">(−∞, 0) ∪ (0, ∞)</span>.</p>
+</section>
+
+<!-- 04 -->
+<section id="shift">
+  <h2><span class="n">04</span>Translations</h2>
+  <p>This uses the same transformation rule you reviewed in your notes: <span class="m"><i>g</i>(<i>x</i>) = <i>a</i> · <i>f</i>(<i>x</i> − <i>h</i>) + <i>k</i></span>. For the reciprocal function, that becomes</p>
+  <p class="eqbig" style="max-width:420px"><i>g</i>(<i>x</i>) = <span class="frac"><span><i>a</i></span><span><i>x</i> − <i>h</i></span></span> + <i>k</i></p>
+  <p>The two asymptotes move with the graph. That’s the shortcut: <strong>the vertical asymptote is <span class="m"><i>x</i> = <i>h</i></span></strong> and <strong>the horizontal asymptote is <span class="m"><i>y</i> = <i>k</i></span></strong>.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: move the hyperbola</div>
+    <div class="graphlab">
+      <div class="graphbox">
+        <canvas id="sCanvas" width="1040" height="1040" aria-label="Graph of the translated reciprocal function"></canvas>
+        <div class="legend"><span>g(x)</span><span class="asy">asymptotes</span><span class="par">y = 1/x</span></div>
+      </div>
+      <div>
+        <div class="eqbig" id="sEq"></div>
+        <div class="sliders" style="margin-top:14px">
+          <label><i>a</i><input type="range" id="sA" min="-6" max="6" step="1" value="1"><output id="sAo">1</output></label>
+          <label><i>h</i><input type="range" id="sH" min="-6" max="6" step="1" value="3"><output id="sHo">3</output></label>
+          <label><i>k</i><input type="range" id="sK" min="-6" max="6" step="1" value="2"><output id="sKo">2</output></label>
+        </div>
+        <dl class="facts" id="sFacts"></dl>
+        <div class="chips" style="margin-top:12px">
+          <button data-p="1,3,2">Notes Ex. 4</button><button data-p="1,-2,-4">Notes Try It</button><button data-p="1,0,0">Reset</button>
+        </div>
+      </div>
+    </div>
+    <div class="explain" id="sWhy"></div>
+  </div>
+  <div class="callout warn"><p><strong>The sign trap.</strong> The denominator <span class="m"><i>x</i> − 3</span> moves the graph <em>right</em> 3, and <span class="m"><i>x</i> + 2</span> moves it <em>left</em> 2. Ask yourself “what makes the denominator zero?” That <i>x</i>-value is the vertical asymptote every time.</p></div>
+  <div class="callout key"><p><strong>What does <i>a</i> do?</strong> A bigger <span class="m">|<i>a</i>|</span> stretches the curves away from the center. A negative <i>a</i> flips them into the other two corners (from Quadrants I and III to II and IV, around the asymptotes). Neither one moves the asymptotes.</p></div>
+
+  <h3>How to sketch one by hand</h3>
+  <ol>
+    <li>Find <i>h</i> (what makes the denominator 0) and <i>k</i> (the number added at the end).</li>
+    <li>Draw the dashed lines <span class="m"><i>x</i> = <i>h</i></span> and <span class="m"><i>y</i> = <i>k</i></span>. Their crossing point is the new “center.”</li>
+    <li>From the center, plot the points 1 unit left and 1 unit right: they are <i>a</i> up and <i>a</i> down (flip them if <i>a</i> is negative).</li>
+    <li>Draw each curve hugging both asymptotes without touching them.</li>
+  </ol>
+</section>
+
+<!-- 05 -->
+<section id="read">
+  <h2><span class="n">05</span>Read the asymptotes</h2>
+  <p>This is exactly what the graphing practice asks: identify the asymptotes, domain, and range from the equation. Fill in each box, then check and look at the graph.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: four facts from one equation</div>
+    <div class="eqbig" id="rEq" style="max-width:420px"></div>
+    <div class="ans">
+      <label><b>Vertical asymptote</b> <span class="m"><i>x</i> =</span> <input id="rVA" type="text" inputmode="decimal" autocomplete="off" aria-label="vertical asymptote x equals"></label>
+      <label><b>Horizontal asymptote</b> <span class="m"><i>y</i> =</span> <input id="rHA" type="text" inputmode="decimal" autocomplete="off" aria-label="horizontal asymptote y equals"></label>
+      <label><b>Domain</b> <span class="m">{<i>x</i> | <i>x</i> ≠</span> <input id="rD" type="text" inputmode="decimal" autocomplete="off" aria-label="domain, x not equal to"><span class="m">}</span></label>
+      <label><b>Range</b> <span class="m">{<i>y</i> | <i>y</i> ≠</span> <input id="rR" type="text" inputmode="decimal" autocomplete="off" aria-label="range, y not equal to"><span class="m">}</span></label>
+    </div>
+    <div class="row">
+      <button class="primary" id="rCheck">Check</button>
+      <button id="rShow">Show the graph</button>
+      <button id="rNew">New problem</button>
+      <span class="muted" id="rStreak" style="font-size:15px"></span>
+    </div>
+    <div class="explain" id="rWhy"></div>
+    <div class="graphbox" id="rGraphBox" style="display:none;margin-top:14px;max-width:420px">
+      <canvas id="rCanvas" width="840" height="840" aria-label="Graph of the practice function"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="hw">
+  <h2><span class="n">06</span>Homework help</h2>
+  <p>These hints point you at the right idea without giving the answer. Open one only when you’re stuck.</p>
+  <h3>4-1 Additional Practice</h3>
+  <details><summary>#1–3: Direct or inverse from a table</summary>
+    <p>Make two extra rows under each table, like the lab in section 01: one for <span class="m"><i>x</i> · <i>y</i></span> and one for <span class="m"><i>y</i> ÷ <i>x</i></span>. Whichever row is the same number every time tells you the type, and that number is <i>k</i>. Your “explain” should name that constant, for example “the product is always ___.”</p>
+  </details>
+  <details><summary>#4–6: Write the equation and find <i>y</i> when <span class="m"><i>x</i> = 10</span></summary>
+    <p>Same three steps as notes Example 2 (section 02): multiply the pair to get <i>k</i>, write <span class="m"><i>y</i> = <i>k</i>/<i>x</i></span>, then substitute 10. In #5, <i>k</i> is a decimal, and that’s fine.</p>
+  </details>
+  <details><summary>#7: Graph <span class="m"><i>f</i>(<i>x</i>) = 12/<i>x</i></span></summary>
+    <p>There’s no <i>h</i> or <i>k</i>, so the asymptotes are the same as the parent function’s. The 12 is <i>a</i>: it stretches the curve far from the center. Make a small table with <i>x</i>-values that divide 12 evenly (1, 2, 3, 4, 6 and their negatives) so the points land on the grid. Try <span class="m"><i>a</i> = 6</span> in section 04 to see the shape.</p>
+  </details>
+  <details><summary>#8: Graph <span class="m"><i>f</i>(<i>x</i>) = 1/<i>x</i> + 3</span></summary>
+    <p>Read carefully: the 3 is added <em>outside</em> the fraction, not in the denominator. Which asymptote does that move? Compare it with Graphing Practice #2, where the 4 is <em>inside</em> the denominator.</p>
+  </details>
+  <details><summary>#9: The panpipe</summary>
+    <p>The equation <span class="m"><i>p</i> = 497/ℓ</span> is already written, so <i>k</i> is done for you. You know the pitch <i>p</i>, and you need the length ℓ. Substitute, then multiply both sides by ℓ and divide. Round to a sensible number of decimal places and include the units (feet).</p>
+  </details>
+  <details><summary>#10: Why isn’t this table inverse variation?</summary>
+    <p>Find <span class="m"><i>x</i> · <i>y</i></span> for every column. Look especially at the first three columns: can one <i>y</i>-value belong to an inverse variation with several different <i>x</i>-values? Also look at the signs of <i>x</i> and <i>y</i> on the left side of the table.</p>
+  </details>
+
+  <h3>Ch 4.1 Graphing Practice</h3>
+  <details><summary>Getting the asymptotes (#1–6)</summary>
+    <p>Vertical asymptote: what makes the denominator 0? Horizontal asymptote: the number added or subtracted at the end (0 if there isn’t one). Domain excludes the vertical asymptote’s <i>x</i>; range excludes the horizontal asymptote’s <i>y</i>. Check your four facts in section 05 with similar problems.</p>
+  </details>
+  <details><summary>#5: The 4 on top</summary>
+    <p>The numerator is <i>a</i>. It stretches the graph but doesn’t move either asymptote.</p>
+  </details>
+  <details><summary>#6: The negative sign in front</summary>
+    <p>A negative in front of the fraction means <i>a</i> is negative, so the curves flip into the opposite corners around the center. Set <span class="m"><i>a</i> = −1</span> in section 04 to see what happens before you sketch.</p>
+  </details>
+  <details><summary>Checking a sketch</summary>
+    <p>Pick one <i>x</i>-value on each side of the vertical asymptote, plug it into the equation, and make sure the point is on your curve. If a point lands on the wrong side of the horizontal asymptote, check the sign of <i>a</i>.</p>
+  </details>
+</section>
+
+<!-- 07 -->
+<section id="quiz">
+  <h2><span class="n">07</span>Quick check</h2>
+  <p>Decide on your answer before you click. Every answer explains why, so wrong answers are worth reading too.</p>
+  <div class="score" id="score" aria-live="polite"></div>
+  <div id="quizBox"></div>
+  <button id="quizReset">Reset quiz</button>
+</section>
+
+<!-- 08 -->
+<section id="ship">
+  <h2><span class="n">08</span>Before you turn it in</h2>
+  <p>Run through this list. Checks aren’t saved, so it resets when you reload.</p>
+  <div class="checklist">
+    <label><input type="checkbox"> <span>For every table, I wrote the products (or quotients) and named the constant in my explanation.</span></label>
+    <label><input type="checkbox"> <span>Every inverse variation equation I wrote has the form <span class="m"><i>y</i> = <i>k</i>/<i>x</i></span> with a number for <i>k</i>.</span></label>
+    <label><input type="checkbox"> <span>Every graph has both asymptotes drawn as dashed lines.</span></label>
+    <label><input type="checkbox"> <span>I checked the sign: <span class="m"><i>x</i> + 3</span> in the denominator means the vertical asymptote is <span class="m"><i>x</i> = −3</span>.</span></label>
+    <label><input type="checkbox"> <span>My domain leaves out the vertical asymptote and my range leaves out the horizontal asymptote.</span></label>
+    <label><input type="checkbox"> <span>My curves get close to the asymptotes but never cross or touch them.</span></label>
+  </div>
+  <h3>Self-assessment</h3>
+  <p>Same question as the bottom of your notes: how ready do you feel for a question like this on the test?</p>
+  <div class="rating" id="rating" role="group" aria-label="Readiness from 1 to 5">
+    <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button>
+  </div>
+  <div class="explain" id="rateWhy"></div>
+  <p class="next" style="margin-top:28px">Next up: <strong>4-2 Graphing Rational Functions</strong>, where the denominator gets more complicated and you’ll find holes as well as asymptotes.</p>
+</section>
+</main>
+</div>
+
+<script src="../js/4-1-inverse-variation.js"></script>
+</body>
+</html>
