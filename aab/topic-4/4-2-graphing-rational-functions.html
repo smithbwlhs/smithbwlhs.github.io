@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4-2 Graphing Rational Functions — AAB Topic 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/lesson.css">
+</head>
+<body>
+<div class="layout">
+<nav id="nav" aria-label="Sections">
+  <a class="home" href="../">← All lessons</a>
+  <div class="brand">4-2 Graphing Rational Functions</div>
+  <div class="sub">AAB · Topic 4: Rational Functions</div>
+  <a href="#map"><span class="n">00</span>Lesson map</a>
+  <a href="#six"><span class="n">01</span>Six things to find</a>
+  <a href="#lin"><span class="n">02</span>Linear over linear</a>
+  <a href="#quad"><span class="n">03</span>Quadratic over quadratic</a>
+  <a href="#cases"><span class="n">04</span>Three cases for the HA</a>
+  <a href="#practice"><span class="n">05</span>Practice</a>
+  <a href="#hw"><span class="n">06</span>Homework help</a>
+  <a href="#quiz"><span class="n">07</span>Quick check</a>
+  <a href="#ship"><span class="n">08</span>Before you turn it in</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div>
+    <h1>Graphing Rational Functions</h1>
+    <p class="lead">A rational function is one polynomial divided by another. In 4-1 the bottom was just <span class="m"><i>x</i> − <i>h</i></span>. Now the top and bottom can both have <i>x</i> in them, and the bottom can be a quadratic, which means two vertical asymptotes and a graph in three pieces.</p>
+    <p>You’ll work up in three stages: linear over linear, then quadratic over quadratic, then the three cases for finding the horizontal asymptote.</p>
+  </div>
+  <div class="eq-card">
+    <canvas id="heroCanvas" width="560" height="560" aria-label="Graph of a rational function with two vertical asymptotes"></canvas>
+    <div class="cap"><i>y</i> = <span class="frac"><span><i>x</i><sup>2</sup> − 1</span><span><i>x</i><sup>2</sup> − 9</span></span></div>
+  </div>
+</section>
+
+<!-- 00 -->
+<section id="map">
+  <h2><span class="n">00</span>Lesson map</h2>
+  <p>Here’s how this page lines up with your notes and practice. For <strong>every</strong> function, find all six things in section 01, even when the worksheet only asks for some of them.</p>
+  <div class="scroll"><table>
+    <tr><th>Your paper</th><th>What’s on it</th><th>Where this page helps</th></tr>
+    <tr><td>4.2a Practice #1, 2, 4, 5</td><td>Linear over linear</td><td>01, 02, 05</td></tr>
+    <tr><td>4.2a Practice #3, 6</td><td>Quadratic over quadratic</td><td>03, 05</td></tr>
+    <tr><td>4.2b Notes, Examples 1 and 2</td><td>Two vertical asymptotes</td><td>03</td></tr>
+    <tr><td>4.2b Notes, three cases and Example 3</td><td>Which horizontal asymptote?</td><td>04</td></tr>
+    <tr><td>4.2b Notes, last page</td><td>Graph <span class="m">(3<i>x</i> − 2)/(<i>x</i><sup>2</sup> + 7<i>x</i> + 12)</span></td><td>04</td></tr>
+    <tr><td>4.2b Practice #1, 2</td><td>Linear over linear</td><td>02</td></tr>
+    <tr><td>4.2b Practice #5, 8</td><td>Quadratic over quadratic</td><td>03</td></tr>
+    <tr><td>4.2b Practice #4, 6, 7</td><td>Smaller top (Case 1)</td><td>04</td></tr>
+    <tr><td>4.2b Practice #3</td><td><strong>Skip it.</strong> Its top has a bigger degree, so it has a slant asymptote, which isn’t part of this lesson.</td><td>—</td></tr>
+  </table></div>
+</section>
+
+<!-- 01 -->
+<section id="six">
+  <h2><span class="n">01</span>Six things to find</h2>
+  <p>Every problem in this lesson asks for the same six things. The first four come straight from the equation. The last two you read from what you’ve found (and, for range, from the graph).</p>
+  <div class="scroll"><table>
+    <tr><th></th><th>What to find</th><th>How</th></tr>
+    <tr><td>1</td><td>Vertical asymptote(s)</td><td>Set the <strong>denominator</strong> equal to 0 and solve. Draw each one as a dashed line <span class="m"><i>x</i> = ___</span>.</td></tr>
+    <tr><td>2</td><td>Horizontal asymptote</td><td>Compare the degrees of the top and bottom (section 04). When they match, divide the <strong>leading</strong> coefficients.</td></tr>
+    <tr><td>3</td><td><i>x</i>-intercept(s)</td><td>Set the <strong>numerator</strong> equal to 0 and solve. Each answer is a point <span class="m">(___, 0)</span>.</td></tr>
+    <tr><td>4</td><td><i>y</i>-intercept</td><td>Substitute <span class="m"><i>x</i> = 0</span>. If 0 is a vertical asymptote, there isn’t one.</td></tr>
+    <tr><td>5</td><td>Domain</td><td>All real numbers except the vertical asymptotes.</td></tr>
+    <tr><td>6</td><td>Range</td><td>Every <i>y</i>-value the graph actually reaches. Plot two points on each side of every vertical asymptote, sketch, then read it off the graph.</td></tr>
+  </table></div>
+  <div class="callout"><p><strong>Top and bottom have different jobs.</strong> The denominator gives you vertical asymptotes and the domain. The numerator gives you <i>x</i>-intercepts. Mixing them up is the most common mistake in this lesson.</p></div>
+  <p>All the functions in this lesson are already in lowest terms: the top and bottom never share a factor, so there are no holes to worry about.</p>
+</section>
+
+<!-- 02 -->
+<section id="lin">
+  <h2><span class="n">02</span>Linear over linear</h2>
+  <p>When the top and bottom are both linear, like <span class="m"><i>f</i>(<i>x</i>) = (2<i>x</i> − 4)/(<i>x</i> + 1)</span>, the graph is the same hyperbola you graphed in 4-1, just moved and stretched. There’s exactly one vertical asymptote and one horizontal asymptote.</p>
+  <div class="callout key"><p><strong>Why it’s a 4-1 graph in disguise:</strong> <span class="m">2 − <span class="frac"><span>6</span><span><i>x</i> + 1</span></span> = <span class="frac"><span>2(<i>x</i> + 1) − 6</span><span><i>x</i> + 1</span></span> = <span class="frac"><span>2<i>x</i> − 4</span><span><i>x</i> + 1</span></span></span>. So this is <span class="m"><i>a</i>/(<i>x</i> − <i>h</i>) + <i>k</i></span> with <span class="m"><i>h</i> = −1</span> and <span class="m"><i>k</i> = 2</span>. The horizontal asymptote is <span class="m"><i>y</i> = 2</span>, and the graph never touches it, so the range is all real numbers except 2.</p></div>
+  <div class="lab glab" id="labLin"></div>
+  <div class="callout warn"><p><strong>Leading coefficients, not constants.</strong> For <span class="m">(<i>x</i> − 1)/(2<i>x</i> + 4)</span>, the horizontal asymptote uses the numbers in front of <i>x</i>: <span class="m"><i>y</i> = 1/2</span>. Dividing the constants (<span class="m">−1/4</span>) gives you the <i>y</i>-intercept instead, and that’s a different thing.</p></div>
+  <p><strong>Shortcut for linear over linear:</strong> the range is always all real numbers except the horizontal asymptote, just like 4-1.</p>
+</section>
+
+<!-- 03 -->
+<section id="quad">
+  <h2><span class="n">03</span>Quadratic over quadratic</h2>
+  <p>Now the denominator is a quadratic, so it can be zero at <strong>two</strong> places. Two vertical asymptotes cut the graph into <strong>three pieces</strong>. Factor the bottom to find them and factor the top to find the <i>x</i>-intercepts.</p>
+  <p>Three things are new compared with linear over linear:</p>
+  <ul>
+    <li><strong>The middle piece</strong> lives between the two vertical asymptotes. It might go from top to bottom, or it might turn around and make a U shape.</li>
+    <li><strong>The graph can cross its horizontal asymptote.</strong> The horizontal asymptote only describes the far left and far right ends of the graph. In the middle, anything goes.</li>
+    <li><strong>The range takes more care.</strong> It isn’t always “everything except the horizontal asymptote.” Sketch the graph first, then read off which <i>y</i>-values it reaches.</li>
+  </ul>
+  <div class="lab glab" id="labQuad"></div>
+  <h3>Reading the range from your sketch</h3>
+  <ol>
+    <li>Look at each outer piece. Does it stay above the horizontal asymptote, stay below it, or cross it?</li>
+    <li>Look at the middle piece. If it turns around, its highest or lowest point is an endpoint of the range. Use a bracket <span class="m">[ ]</span> because that <i>y</i>-value is actually reached.</li>
+    <li>A <i>y</i>-value the graph only approaches, like a horizontal asymptote it never crosses, gets a parenthesis <span class="m">( )</span>.</li>
+  </ol>
+  <div class="callout"><p><strong>About messy endpoints:</strong> a turning point’s exact height usually takes calculus to find. For these problems, a good estimate from your plotted points (or a graphing calculator) is what you’re after. The lab rounds those to two decimal places.</p></div>
+</section>
+
+<!-- 04 -->
+<section id="cases">
+  <h2><span class="n">04</span>Three cases for the horizontal asymptote</h2>
+  <p>What happens to the far ends of the graph depends on which part grows faster as <i>x</i> gets huge: the top or the bottom. Compare the <strong>degrees</strong> (the highest power of <i>x</i>).</p>
+  <div class="casecards">
+    <div class="card">
+      <h4>Case 1: top degree is smaller</h4>
+      <div class="big"><i>g</i>(<i>x</i>) = <span class="frac"><span><i>x</i> + 4</span><span><i>x</i><sup>2</sup> + 1</span></span></div>
+      <p>The denominator grows faster, so the fraction shrinks toward 0.</p>
+      <p><strong>Horizontal asymptote: <span class="m"><i>y</i> = 0</span></strong></p>
+    </div>
+    <div class="card">
+      <h4>Case 2: top degree is bigger</h4>
+      <div class="big"><i>g</i>(<i>x</i>) = <span class="frac"><span><i>x</i><sup>2</sup> + 1</span><span><i>x</i> + 2</span></span></div>
+      <p>The numerator grows faster, so the fraction keeps growing without leveling off.</p>
+      <p><strong>No horizontal asymptote</strong></p>
+    </div>
+    <div class="card">
+      <h4>Case 3: degrees are the same</h4>
+      <div class="big"><i>g</i>(<i>x</i>) = <span class="frac"><span>2<i>x</i><sup>2</sup> + <i>x</i> + 1</span><span><i>x</i><sup>2</sup> − 1</span></span></div>
+      <p>They grow at the same rate, so the fraction approaches the ratio of the leading coefficients.</p>
+      <p><strong>Horizontal asymptote: <span class="m"><i>y</i> = 2/1 = 2</span></strong></p>
+    </div>
+  </div>
+  <p>For Case 2 you only need to say there’s no horizontal asymptote. Those graphs have a slanted asymptote instead, which isn’t part of this lesson, so you won’t graph them.</p>
+
+  <div class="lab">
+    <div class="lab-title">Lab: which case?</div>
+    <p>Decide the case before you click. Then watch what happens to the function as <i>x</i> gets bigger.</p>
+    <div class="chips" id="caseChips"></div>
+    <div class="big-eq" id="caseEq"></div>
+    <div class="row" id="caseBtns">
+      <button data-c="1">Case 1: <i>y</i> = 0</button>
+      <button data-c="2">Case 2: none</button>
+      <button data-c="3">Case 3: ratio</button>
+    </div>
+    <div class="explain" id="caseWhy"></div>
+    <div class="scroll" id="caseTblBox" style="display:none;margin-top:12px"><table class="xy" id="caseTbl"></table></div>
+    <div class="row" style="margin-top:10px"><button id="caseNext">Next function →</button></div>
+  </div>
+
+  <h3>Case 1 graphs</h3>
+  <p>With a smaller top, the horizontal asymptote is the <i>x</i>-axis. Watch for two things: when the top is just a number (like 2 or −3) it’s never zero, so there are <strong>no <i>x</i>-intercepts</strong>; and when <span class="m"><i>x</i> = 0</span> makes the bottom zero, there’s <strong>no <i>y</i>-intercept</strong>.</p>
+  <div class="lab glab" id="labCase"></div>
+</section>
+
+<!-- 05 -->
+<section id="practice">
+  <h2><span class="n">05</span>Practice</h2>
+  <p>Fill in the five boxes from the equation alone, then check. After that, show the graph and pick the range. Type <strong>none</strong> when something doesn’t exist, and separate two answers with a comma.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: six facts from one equation</div>
+    <div class="chips" id="pType">
+      <button data-t="lin">Linear over linear</button>
+      <button data-t="quad">Quadratic over quadratic</button>
+      <button data-t="case1">Smaller top (Case 1)</button>
+      <button data-t="mix">Mixed</button>
+    </div>
+    <div class="big-eq" id="pEq"></div>
+    <div class="ans">
+      <label><b>Vertical asymptote(s)</b> <span class="m"><i>x</i> =</span> <input id="pVA" type="text" autocomplete="off" aria-label="vertical asymptotes"></label>
+      <label><b>Horizontal asymptote</b> <span class="m"><i>y</i> =</span> <input id="pHA" type="text" autocomplete="off" aria-label="horizontal asymptote"></label>
+      <label><b><i>x</i>-intercept(s)</b> <span class="m"><i>x</i> =</span> <input id="pXI" type="text" autocomplete="off" aria-label="x-intercepts"></label>
+      <label><b><i>y</i>-intercept</b> <span class="m"><i>y</i> =</span> <input id="pYI" type="text" autocomplete="off" aria-label="y-intercept"></label>
+      <label class="wide"><b>Domain</b> all real numbers except <input id="pD" type="text" autocomplete="off" aria-label="domain, all real numbers except"></label>
+    </div>
+    <div class="row">
+      <button class="primary" id="pCheck">Check</button>
+      <button id="pShow">Show the graph</button>
+      <button id="pNew">New problem</button>
+      <span class="muted" id="pStreak" style="font-size:15px"></span>
+    </div>
+    <div class="explain" id="pWhy"></div>
+    <div id="pGraphBox" style="display:none;margin-top:14px">
+      <div class="glab-grid">
+        <div><canvas id="pCanvas" width="900" height="900" aria-label="Graph of the practice function"></canvas>
+          <div class="legend"><span>f(x)</span><span class="asy">asymptotes</span><span class="dot">intercepts</span></div></div>
+        <div>
+          <p><strong>Now the range.</strong> Use the graph to decide which <i>y</i>-values it reaches.</p>
+          <div class="mc" id="pRange"></div>
+          <div class="explain" id="pRangeWhy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="hw">
+  <h2><span class="n">06</span>Homework help</h2>
+  <p>These hints point you at the right idea without giving the answer. Open one only when you’re stuck.</p>
+  <h3>4.2a Practice</h3>
+  <details><summary>#1–2, #4–5: Linear over linear</summary>
+    <p>One vertical asymptote (bottom = 0), one <i>x</i>-intercept (top = 0). For the horizontal asymptote, divide the numbers in front of <i>x</i>, and keep the signs: in #1 the top’s leading coefficient is −1. The range is everything except the horizontal asymptote.</p>
+  </details>
+  <details><summary>#3: The bottom starts with <span class="m">−<i>x</i><sup>2</sup></span></summary>
+    <p>Factor out −1 first: <span class="m">−<i>x</i><sup>2</sup> + <i>x</i> + 6 = −(<i>x</i><sup>2</sup> − <i>x</i> − 6)</span>, then factor what’s inside. The leading coefficient of the bottom is −1, which matters for the horizontal asymptote.</p>
+  </details>
+  <details><summary>#4: Solving <span class="m">−<i>x</i> + 4 = 0</span></summary>
+    <p>Move the <i>x</i> to the other side instead of the 4, and the sign takes care of itself. Check your answer by substituting it back into <span class="m">−<i>x</i> + 4</span>.</p>
+  </details>
+  <details><summary>#6: Factoring the top</summary>
+    <p>The top has no constant term, so start with a common factor: both terms share <span class="m">−2<i>x</i></span>. One of the <i>x</i>-intercepts comes from that <i>x</i> on its own. What does that tell you about the <i>y</i>-intercept?</p>
+  </details>
+  <h3>4.2b Practice</h3>
+  <details><summary>#1–2: Linear over linear</summary>
+    <p>In #2 the bottom is <span class="m">2<i>x</i> + 4</span>, so the leading coefficients are 1 and 2. See the warning box at the end of section 02.</p>
+  </details>
+  <details><summary>#3: Skip it</summary>
+    <p>The top is degree 3 and the bottom is degree 2. That’s Case 2, which has a slant asymptote, and those aren’t part of this lesson.</p>
+  </details>
+  <details><summary>#4, #6, #7: A number on top</summary>
+    <p>These are Case 1, so <span class="m"><i>y</i> = 0</span>. The top is a constant, so it can never be zero: think about what that means for <i>x</i>-intercepts. In #6, the bottom is a difference of squares. In #7, factor out an <i>x</i> from the bottom first, then think about whether there can be a <i>y</i>-intercept.</p>
+  </details>
+  <details><summary>#5, #8: Quadratic over quadratic</summary>
+    <p>Factor both top and bottom completely. In #5 the top has a common factor of <i>x</i>; in #8 start by factoring out the 2. Plot two points on each side of each vertical asymptote before you sketch the middle piece.</p>
+  </details>
+  <details><summary>Range on a three-piece graph</summary>
+    <p>Follow the three steps at the end of section 03. If the middle piece makes a U shape, the turning point is an endpoint of the range. If an outer piece crosses the horizontal asymptote, that <i>y</i>-value <em>is</em> in the range.</p>
+  </details>
+  <details><summary>Checking your work</summary>
+    <p>Type your homework function into any of the graph labs above (sections 02–04) and step through it. Do the problem on paper first, then use the lab to check each of the six facts.</p>
+  </details>
+</section>
+
+<!-- 07 -->
+<section id="quiz">
+  <h2><span class="n">07</span>Quick check</h2>
+  <p>Decide on your answer before you click. Every answer explains why, so wrong answers are worth reading too.</p>
+  <div class="score" id="score" aria-live="polite"></div>
+  <div id="quizBox"></div>
+  <button id="quizReset">Reset quiz</button>
+</section>
+
+<!-- 08 -->
+<section id="ship">
+  <h2><span class="n">08</span>Before you turn it in</h2>
+  <p>Run through this list. Checks aren’t saved, so it resets when you reload.</p>
+  <div class="checklist">
+    <label><input type="checkbox"> <span>For every function, I found all six: vertical asymptotes, horizontal asymptote, <i>x</i>-intercepts, <i>y</i>-intercept, domain, and range.</span></label>
+    <label><input type="checkbox"> <span>My vertical asymptotes come from the <strong>bottom</strong> and my <i>x</i>-intercepts come from the <strong>top</strong>.</span></label>
+    <label><input type="checkbox"> <span>I compared degrees before finding each horizontal asymptote, and used leading coefficients when the degrees matched.</span></label>
+    <label><input type="checkbox"> <span>I plotted at least two points on each side of every vertical asymptote.</span></label>
+    <label><input type="checkbox"> <span>Every asymptote is a dashed line, and no curve crosses a vertical asymptote.</span></label>
+    <label><input type="checkbox"> <span>My ranges come from my graphs, with brackets for values that are reached and parentheses for values that aren’t.</span></label>
+    <label><input type="checkbox"> <span>I skipped 4.2b Practice #3.</span></label>
+  </div>
+  <h3>Self-assessment</h3>
+  <p>How ready do you feel for a question like this on the test?</p>
+  <div class="rating" id="rating" role="group" aria-label="Readiness from 1 to 5">
+    <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button>
+  </div>
+  <div class="explain" id="rateWhy"></div>
+  <p class="next" style="margin-top:28px">Back to <a href="4-1-inverse-variation.html"><strong>4-1 Inverse Variation</strong></a> if you want to review how <span class="m"><i>h</i></span> and <span class="m"><i>k</i></span> move a graph.</p>
+</section>
+</main>
+</div>
+
+<script src="../js/rational.js"></script>
+<script src="../js/4-2-graphing-rational-functions.js"></script>
+</body>
+</html>
