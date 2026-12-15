@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5.2 Functions and Parameters 2 — AP CSP Unit 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+<div class="layout">
+<nav id="nav" aria-label="Sections">
+  <a class="home" href="./">← Unit 5</a>
+  <div class="brand">5.2 Functions and Parameters 2</div>
+  <div class="sub">AP CSP · Unit 5: Functions and Parameters</div>
+  <a href="#map"><span class="n">00</span>Lesson map</a>
+  <a href="#multi"><span class="n">01</span>More than one parameter</a>
+  <a href="#trace"><span class="n">02</span>Tracing Sum Function</a>
+  <a href="#steps"><span class="n">03</span>Calculating in steps</a>
+  <a href="#print"><span class="n">04</span>Printing it exactly</a>
+  <a href="#errors"><span class="n">05</span>What can go wrong</a>
+  <a href="#codealong"><span class="n">06</span>Code-along</a>
+  <a href="#ap"><span class="n">07</span>On the AP exam</a>
+  <a href="#ex"><span class="n">08</span>Exercises 5.2.4–5.2.6</a>
+  <a href="#quiz"><span class="n">09</span>Predict the output</a>
+  <a href="#ship"><span class="n">10</span>Before you submit</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div>
+    <h1>More Than One Parameter</h1>
+    <p class="lead">A function can take as many parameters as it needs, separated by commas. Python matches arguments to parameters <strong>by position</strong>: first argument to first parameter, second to second. For adding, the order doesn’t change the answer. Try subtracting, then swap.</p>
+  </div>
+  <div class="hero-fn">
+    <div class="chips" id="h2Chips"></div>
+    <div class="argrow"><span id="h2Name">add</span>( <input id="h2A" value="10" inputmode="decimal" aria-label="First argument" style="width:70px"> , <input id="h2B" value="4" inputmode="decimal" aria-label="Second argument" style="width:70px"> ) <button id="h2Swap">Swap</button></div>
+    <div class="pm" id="h2Pm"></div>
+    <div class="callline" id="h2Out" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 00 -->
+<section id="map">
+  <h2><span class="n">00</span>Lesson map</h2>
+  <p>Here’s how this page lines up with your CodeHS assignments for 5.2. Work through the page first, then do the CodeHS items in order.</p>
+  <div class="scroll"><table>
+    <tr><th>CodeHS item</th><th>What it is</th><th>Where this page helps</th></tr>
+    <tr><td>5.2.1 Functions and Parameters 2</td><td>Video</td><td>01, 02</td></tr>
+    <tr><td>5.2.2 Functions and Parameters Quiz 2</td><td>Check for understanding</td><td>01, 02</td></tr>
+    <tr><td>5.2.3 Sum Function</td><td>Example</td><td>02</td></tr>
+    <tr><td>5.2.4 Area of Triangle</td><td>Exercise you write</td><td>03, 07</td></tr>
+    <tr><td>5.2.5 Height in Meters</td><td>Exercise you write</td><td>03, 04, 07</td></tr>
+    <tr><td>5.2.6 Emergency Contact</td><td>Exercise you write</td><td>04, 07</td></tr>
+  </table></div>
+</section>
+
+<!-- 01 -->
+<section id="multi">
+  <h2><span class="n">01</span>More than one parameter</h2>
+  <p>List the parameters in the <code>def</code> line with commas between them, and give the call the same number of arguments in the same order:</p>
+<pre class="code"><span class="kw">def</span> <span class="fn">make_sentence</span>(animal, action, place):
+    <span class="fn">print</span>(<span class="st">"The "</span> + animal + <span class="st">" "</span> + action + <span class="st">" to the "</span> + place + <span class="st">"."</span>)
+
+make_sentence(<span class="st">"dog"</span>, <span class="st">"runs"</span>, <span class="st">"park"</span>)</pre>
+  <p>Python doesn’t look at what the values <em>mean</em>. It just pairs them up left to right. Swap the arguments and you get a very confused dog.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: who gets which argument?</div>
+    <div class="prompt"><span>make_sentence(</span><input id="msIn" type="text" value='"dog", "runs", "park"' autocomplete="off" spellcheck="false" aria-label="Arguments"><span style="margin:0 8px 0 0">)</span></div>
+    <div class="chips" id="msChips"></div>
+    <div class="pm" id="msPm"></div>
+    <pre class="term" id="msOut" aria-live="polite"></pre>
+    <div class="explain" id="msWhy"></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="trace">
+  <h2><span class="n">02</span>Tracing 5.2.3 Sum Function</h2>
+  <p>The example works just like 5.1’s Double Number, with two parameters filled in on each call.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: step through 5.2.3 Sum Function</div>
+    <div class="stepper2">
+      <div class="src" id="smSrc"></div>
+      <div class="frames">
+        <div><h4>Main program</h4><div class="vars" id="smMain"></div></div>
+        <div id="smFnWrap"><h4>Inside <code>sum</code></h4><div class="vars" id="smFn"></div></div>
+        <pre class="term" id="smOut"></pre>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="primary" id="smStep">Run next step</button><button id="smReset">Start over</button></div>
+    <div class="explain" id="smWhy"></div>
+    <p class="flowkey"><b></b>running now &nbsp; <b style="background:rgba(127,178,229,.5)"></b>waiting for the function to finish</p>
+  </div>
+  <div class="callout"><p><strong>About the name <code>sum</code>.</strong> Python already has a built-in function called <code>sum</code>. Defining your own with the same name hides Python’s for the rest of the program. It works fine here, but a name like <code>add_numbers</code> avoids the clash.</p></div>
+</section>
+
+<!-- 03 -->
+<section id="steps">
+  <h2><span class="n">03</span>Calculating in steps</h2>
+  <p>Longer calculations are easier to write and debug as a series of steps, each stored in its own variable. Here’s a function that finds how long a drive takes:</p>
+<pre class="code"><span class="cm"># Prints how many minutes it takes to drive miles at a speed of mph.</span>
+<span class="kw">def</span> <span class="fn">trip_time</span>(miles, mph):
+    hours = miles / mph          <span class="cm"># step 1: time in hours</span>
+    minutes = hours * <span class="mono">60</span>         <span class="cm"># step 2: hours to minutes</span>
+    <span class="fn">print</span>(miles, <span class="st">"miles at"</span>, mph, <span class="st">"mph ="</span>, minutes, <span class="st">"minutes"</span>)</pre>
+  <div class="lab">
+    <div class="lab-title">Lab: watch each step</div>
+    <div class="argrow">trip_time( <input id="ttA" value="120" inputmode="decimal" aria-label="miles" style="width:80px"> , <input id="ttB" value="60" inputmode="decimal" aria-label="mph" style="width:80px"> )</div>
+    <div class="scroll" id="ttTable"></div>
+    <pre class="term" id="ttOut" aria-live="polite"></pre>
+    <div class="explain" id="ttWhy"></div>
+  </div>
+  <div class="callout warn"><p><strong><code>/</code> always makes a float.</strong> <code>120 / 60</code> is <code>2.0</code>, not <code>2</code>, and every step after it is a float too. So <code>1 / 2 * 5 * 4</code> prints <code>10.0</code>. That’s the same number as 10, just written as a decimal.</p></div>
+</section>
+
+<!-- 04 -->
+<section id="print">
+  <h2><span class="n">04</span>Printing it exactly</h2>
+  <p>When an exercise shows exact output, every space and symbol counts. Say a function has <code>name = "Rex"</code>, <code>kind = "dog"</code>, and <code>age = 4</code>, and it must print exactly:</p>
+<pre class="code">Rex (dog): 4 years</pre>
+  <div class="lab">
+    <div class="lab-title">Lab: which print matches?</div>
+    <div class="fmt" id="fmList"></div>
+    <pre class="term" id="fmOut" aria-live="polite"></pre>
+    <div class="explain" id="fmWhy"></div>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Joining with…</th><th>Puts between pieces</th><th>Works with numbers?</th></tr>
+    <tr><td>commas: <code>print(a, b)</code></td><td>one space, always</td><td>yes</td></tr>
+    <tr><td>plus: <code>print(a + b)</code></td><td>nothing</td><td>only after <code>str()</code></td></tr>
+  </table></div>
+  <div class="callout warn"><p><strong>Some “numbers” are really text.</strong> A phone number like <code>555-3507</code> isn’t something you do math with. Without quotes, Python reads it as 555 <em>minus</em> 3507 and prints <code>-2952</code>. Phone numbers, zip codes, and IDs belong in quotes: <code>"555-3507"</code>.</p></div>
+</section>
+
+<!-- 05 -->
+<section id="errors">
+  <h2><span class="n">05</span>What can go wrong</h2>
+  <p>Pick a mistake to see what Python does and why.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: parameter decoder</div>
+    <div class="chips" id="erChips"></div>
+    <pre class="code" id="erCode"></pre>
+    <p class="errmsg" id="erMsg"></p>
+    <div class="explain" id="erWhy" style="margin-top:0"></div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="codealong">
+  <h2><span class="n">06</span>Code-along</h2>
+  <p>We build these together in class. Click through the steps: the <span style="color:var(--true);font-weight:600">green</span> lines are what’s new in each step. Afterward, come back to review them, or copy one into the CodeHS sandbox and change it to see what happens.</p>
+  <div id="caBox"></div>
+</section>
+
+<!-- 07 -->
+<section id="ap">
+  <h2><span class="n">07</span>On the AP exam</h2>
+  <p>AP procedures take several parameters the same way: commas in the definition, and arguments matched by position in the call.</p>
+  <div class="duo">
+<pre class="code"><span class="cm"># Python</span>
+<span class="kw">def</span> <span class="fn">show_difference</span>(a, b):
+    <span class="fn">print</span>(a - b)
+
+show_difference(<span class="mono">9</span>, <span class="mono">2</span>)
+show_difference(<span class="mono">2</span>, <span class="mono">9</span>)</pre>
+<pre class="code"><span class="cm">// AP pseudocode</span>
+<span class="kw">PROCEDURE</span> showDifference(a, b)
+{
+   <span class="fn">DISPLAY</span>(a - b)
+}
+
+showDifference(9, 2)
+showDifference(2, 9)</pre>
+  </div>
+  <div class="callout ap"><p><strong>Trace with a table.</strong> For each call, write down what every parameter holds before you run the body: first call <code>a = 9, b = 2</code> displays <code>7</code>; second call <code>a = 2, b = 9</code> displays <code>-7</code>. Exam questions love swapping the argument order to see if you notice.</p></div>
+</section>
+
+<!-- 08 -->
+<section id="ex">
+  <h2><span class="n">08</span>Exercises 5.2.4–5.2.6</h2>
+  <p>Read the instructions in CodeHS carefully; they’re the specification you’re graded on, including function names and exact output. The hints below point you at the right ideas without writing the code for you. Open one only when you’re stuck.</p>
+
+  <h3>5.2.4 Area of Triangle</h3>
+  <details><summary>Hint 1: two parameters</summary>
+    <p>The function is <code>triangle_area</code>, and it needs the base and the height. Give the parameters clear names, in that order, since the example call is <code>triangle_area(5, 4)</code> with base 5.</p>
+  </details>
+  <details><summary>Hint 2: the formula</summary>
+    <p>Turn <code>AREA = 1/2 * BASE * HEIGHT</code> into Python using your parameter names. Store it in a variable, then print it.</p>
+  </details>
+  <details><summary>Hint 3: 10 or 10.0?</summary>
+    <p>The instructions say <code>triangle_area(5, 4)</code> should print 10. Because of the division, Python prints <code>10.0</code> (section 03). That’s the right answer. Also notice the example line ends with <code>;</code> because it was copied from JavaScript; Python doesn’t need it.</p>
+  </details>
+  <details><summary>Hint 4: testing</summary>
+    <p>Try base 5, height 4 (10.0), and base 3, height 5 (7.5). Add a comment above the function.</p>
+  </details>
+
+  <h3>5.2.5 Height in Meters</h3>
+  <details><summary>Hint 1: name and parameters</summary>
+    <p>The function is <code>convert_height_to_meters</code> and takes feet and inches, in that order: <code>convert_height_to_meters(6, 4)</code> means 6 feet, 4 inches.</p>
+  </details>
+  <details><summary>Hint 2: three steps</summary>
+    <p>The instructions give three formulas. Make each one its own line with its own variable, like section 03’s <code>trip_time</code>: total inches, then centimeters, then meters.</p>
+  </details>
+  <details><summary>Hint 3: the output line</summary>
+    <p>The expected output is <code>6 feet, 4 inches = 1.9304 meters</code>. Notice the comma right after “feet”. Mixing comma-separated values with string pieces, as in section 04’s lab, makes this line without any <code>str()</code>.</p>
+  </details>
+  <details><summary>Hint 4: testing</summary>
+    <p>Make the three calls from the instructions and compare all three lines, character by character, to the expected output.</p>
+  </details>
+
+  <h3>5.2.6 Emergency Contact</h3>
+  <details><summary>Hint 1: three parameters</summary>
+    <p>The function is <code>format_contact</code>, and it takes a name, a relationship, and a phone number, in that order.</p>
+  </details>
+  <details><summary>Hint 2: the phone number</summary>
+    <p>Pass the phone number as a string in quotes. Section 04’s callout shows what happens to <code>555-3507</code> without them.</p>
+  </details>
+  <details><summary>Hint 3: the format</summary>
+    <p>The output is <code>Alia (Mother): 555-3507</code>: no space after the parenthesis or before the colon, one space after the colon. Commas in <code>print</code> would add spaces in the wrong places, so build it with <code>+</code>. Use the section 04 lab as a model.</p>
+  </details>
+</section>
+
+<!-- 09 -->
+<section id="quiz">
+  <h2><span class="n">09</span>Predict the output</h2>
+  <p>Decide on your answer before you click. Each answer explains why, so wrong answers are worth reading too.</p>
+  <div class="score" id="score" aria-live="polite">Score: 0 / 0</div>
+  <div id="quizBox"></div>
+  <button id="quizReset">Reset quiz</button>
+</section>
+
+<!-- 10 -->
+<section id="ship">
+  <h2><span class="n">10</span>Before you submit</h2>
+  <p>Run through this list for each exercise. Checks aren’t saved, so it resets when you reload.</p>
+  <div class="checklist">
+    <label><input type="checkbox"> <span>The function name matches the instructions exactly.</span></label>
+    <label><input type="checkbox"> <span>The parameters are in the order the example calls use.</span></label>
+    <label><input type="checkbox"> <span>Every call has the same number of arguments as there are parameters.</span></label>
+    <label><input type="checkbox"> <span>Text arguments, including phone numbers, are in quotes.</span></label>
+    <label><input type="checkbox"> <span>My output matches the example character for character: spaces, commas, parentheses, colons.</span></label>
+    <label><input type="checkbox"> <span>There’s a comment above each function saying what it does.</span></label>
+  </div>
+  <p class="next" style="margin-top:28px">Next up: <a href="5-3-functions-and-parameters-3.html"><strong>5.3 Functions and Parameters 3</strong></a>, where functions with parameters draw graphics.</p>
+</section>
+</main>
+</div>
+<script src="../js/unit5-shared.js"></script>
+<script src="../js/5-2-functions-and-parameters-2.js"></script>
+</body>
+</html>

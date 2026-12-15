@@ -394,3 +394,60 @@ button:disabled{opacity:.45;cursor:default}
 /* Link back to the lessons index (site addition, not from the lesson files) */
 nav a.home{margin:-8px 0 14px;color:var(--accent);font-weight:600}
 @media (max-width:900px){nav a.home{margin:0 6px 0 0}}
+
+/* Function machine, call stack view, argument matching (first used in 5.1) */
+.hero-fn{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;width:360px}
+.hero-fn .chips{margin-bottom:10px}
+.machine{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);align-items:center;gap:6px;margin:6px 0 10px}
+.machine .io{font:700 20px var(--mono);text-align:center;padding:10px 4px;border-radius:10px;border:2px dashed var(--line);overflow-wrap:anywhere}
+.machine .io input{width:100%;font:700 20px var(--mono);text-align:center;border:0;background:transparent;color:var(--ink);padding:0}
+.machine .io.in{border-color:var(--accent)}
+.machine .io.out{border-style:solid;border-color:var(--true);background:var(--true-soft);color:var(--true)}
+.machine .io.out.err{border-color:var(--false);background:var(--false-soft);color:var(--false);font-size:13px}
+.machine .box{background:var(--code-bg);color:var(--gold);font:700 14px var(--mono);text-align:center;padding:14px 6px;border-radius:10px;overflow-wrap:anywhere}
+.machine .arr{color:var(--muted);font-weight:700}
+.machine .lbl{display:block;font:600 11px var(--sans);color:var(--muted);margin-bottom:2px}
+.machine .out.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.callline{font:14px var(--mono);color:var(--muted)}
+.callline b{color:var(--ink)}
+.src div.wait{background:rgba(127,178,229,.14);border-left-color:#7fb2e5}
+.src div .tag{margin-left:10px;font:600 11px var(--sans);padding:1px 7px;border-radius:99px;background:#2e4a6a;color:#cfe3f7}
+.frames{display:grid;gap:10px}
+.frames h4{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.frames .gone{opacity:.45}
+.pm{display:grid;grid-template-columns:max-content auto minmax(0,1fr);gap:6px 10px;align-items:center;font:14px var(--mono);margin:8px 0}
+.pm .p{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:3px 9px;font-weight:700}
+.pm .a{background:var(--gold-soft);border-radius:6px;padding:3px 9px;overflow-wrap:anywhere;justify-self:start}
+.pm .arr{color:var(--muted)}
+.argrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font:15px var(--mono)}
+.argrow input{width:120px;font:15px var(--mono);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.fmt{display:grid;gap:8px;margin-bottom:10px}
+.fmt label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font:14px var(--mono);overflow-wrap:anywhere}
+.fmt label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.fmt input{margin-top:3px;accent-color:var(--accent);flex:none}
+@media (max-width:640px){.hero-fn{width:100%}}
+@media (prefers-reduced-motion:reduce){.machine .out.pop{animation:none}}
+
+/* Code-along examples and canvas previews (first used in Unit 5) */
+.ca{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 22px;max-width:980px}
+.ca h3{margin:0 0 4px}
+.ca .goal{color:var(--muted);margin:0 0 12px}
+.ca-steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ca-steps button{min-height:34px;padding:4px 12px;font-size:13px;border-radius:99px}
+.ca-steps button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ca-steps button.seen{border-color:var(--accent)}
+.ca-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.ca .src div.new{background:rgba(126,224,168,.13);border-left-color:#7ee0a8}
+.ca .note{font-size:15px;margin:0 0 10px}
+.ca .note p{margin:0 0 8px}
+.ca .try{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.ca .canvas{max-width:230px}
+.canvas{background:#fff;border:2px solid var(--line);border-radius:10px;overflow:hidden;width:100%}
+.canvas svg{display:block;width:100%;height:auto}
+.canvas .gl{stroke:#e6e9ee;stroke-width:1}
+.canvas .gt{font:11px ui-monospace,Menlo,monospace;fill:#9aa3ae}
+.canvas .anchor{fill:#e0218a;stroke:#fff;stroke-width:2}
+.canvas .alabel{font:600 13px ui-monospace,Menlo,monospace;fill:#e0218a}
+.copied{color:var(--true);font-weight:600;font-size:14px}
+@media (max-width:900px){.ca-body{grid-template-columns:minmax(0,1fr)}}

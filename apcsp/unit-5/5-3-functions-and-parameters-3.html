@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5.3 Functions and Parameters 3 — AP CSP Unit 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+<div class="layout">
+<nav id="nav" aria-label="Sections">
+  <a class="home" href="./">← Unit 5</a>
+  <div class="brand">5.3 Functions and Parameters 3</div>
+  <div class="sub">AP CSP · Unit 5: Functions and Parameters</div>
+  <a href="#map"><span class="n">00</span>Lesson map</a>
+  <a href="#draw"><span class="n">01</span>Functions that draw</a>
+  <a href="#where"><span class="n">02</span>Where does it go?</a>
+  <a href="#center"><span class="n">03</span>Centering</a>
+  <a href="#order"><span class="n">04</span>Argument order</a>
+  <a href="#reuse"><span class="n">05</span>Functions using functions</a>
+  <a href="#text"><span class="n">06</span>Putting text on a shape</a>
+  <a href="#codealong"><span class="n">07</span>Code-along</a>
+  <a href="#ap"><span class="n">08</span>On the AP exam</a>
+  <a href="#ex"><span class="n">09</span>Exercises 5.3.4–5.3.6</a>
+  <a href="#quiz"><span class="n">10</span>Predict the output</a>
+  <a href="#ship"><span class="n">11</span>Before you submit</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div>
+    <h1>Functions That Draw</h1>
+    <p class="lead">In 5.1 and 5.2 your functions printed things. Now they draw. A function like <code>draw_circle(radius, color, x, y)</code> packs four lines of graphics code into one call, and its parameters decide the size, color, and position. Change the arguments and watch the call.</p>
+  </div>
+  <div class="hero-fn">
+    <div class="callline" id="hcCall" style="margin-bottom:8px"></div>
+    <div class="canvas" id="hcCanvas" style="max-width:220px;margin-bottom:10px"></div>
+    <div class="calc" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;margin:0">
+      <label for="hcR">radius</label><input type="range" id="hcR" min="5" max="150" value="40">
+      <label for="hcC">color</label><select id="hcC"><option>Color.red</option><option>Color.blue</option><option>Color.green</option><option>Color.orange</option><option>Color.purple</option></select>
+      <label for="hcX">x</label><input type="range" id="hcX" min="0" max="400" value="100">
+      <label for="hcY">y</label><input type="range" id="hcY" min="0" max="480" value="200">
+    </div>
+  </div>
+</section>
+
+<!-- 00 -->
+<section id="map">
+  <h2><span class="n">00</span>Lesson map</h2>
+  <p>Here’s how this page lines up with your CodeHS assignments for 5.3. Work through the page first, then do the CodeHS items in order.</p>
+  <div class="scroll"><table>
+    <tr><th>CodeHS item</th><th>What it is</th><th>Where this page helps</th></tr>
+    <tr><td>5.3.1 Functions and Parameters 3</td><td>Video</td><td>01</td></tr>
+    <tr><td>5.3.2 Functions and Parameters Quiz 3</td><td>Check for understanding</td><td>04, 05</td></tr>
+    <tr><td>5.3.3 Draw Circles</td><td>Example</td><td>01</td></tr>
+    <tr><td>5.3.4 Horizontal Lines</td><td>Exercise you write</td><td>02, 09</td></tr>
+    <tr><td>5.3.5 Graphics Stop Light</td><td>Exercise you write</td><td>03, 05, 09</td></tr>
+    <tr><td>5.3.6 Pool Table</td><td>Exercise you write</td><td>05, 06, 09</td></tr>
+    <tr><td>5.3.7 Parameters Badge</td><td>Badge</td><td>—</td></tr>
+  </table></div>
+</section>
+
+<!-- 01 -->
+<section id="draw">
+  <h2><span class="n">01</span>Functions that draw</h2>
+  <p>Example <strong>5.3.3 Draw Circles</strong>:</p>
+  <div class="duo">
+<pre class="code" id="dcCode"></pre>
+    <div><div class="canvas" id="dcCanvas" style="max-width:260px"></div><p class="mini" style="margin-top:6px">The canvas is 400 wide and 480 tall. (0, 0) is the top-left corner, and y gets bigger going <em>down</em>.</p></div>
+  </div>
+  <p>Without the function, every circle takes four lines: make it, color it, position it, add it. With the function, each circle is one line, and the line says exactly what’s different about it. The comment above the <code>def</code> says what each parameter means, which matters when there are four of them.</p>
+  <div class="callout"><p><strong><code>get_width()/2</code> as an argument.</strong> An argument can be any expression. Python works out <code>get_width()/2</code> (200) <em>before</em> the call, and that value goes into <code>x</code>. That’s how the blue circle lands in the center.</p></div>
+</section>
+
+<!-- 02 -->
+<section id="where">
+  <h2><span class="n">02</span>Where does it go?</h2>
+  <p>Every shape has a <code>set_position(x, y)</code>, but the point it positions is different for each shape. Pick a shape and move it; the pink dot is the <code>(x, y)</code> you gave it.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: the anchor point</div>
+    <div class="chips" id="anChips"></div>
+    <div class="duo">
+      <div>
+        <pre class="code" id="anCode" style="margin-bottom:10px"></pre>
+        <div class="calc" style="display:grid;grid-template-columns:auto minmax(0,1fr) 40px;gap:4px 8px">
+          <label for="anX">x</label><input type="range" id="anX" min="0" max="400" value="100"><b id="anXv"></b>
+          <label for="anY">y</label><input type="range" id="anY" min="0" max="480" value="150"><b id="anYv"></b>
+        </div>
+        <div class="explain" id="anWhy"></div>
+      </div>
+      <div class="canvas" id="anCanvas" style="max-width:300px"></div>
+    </div>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Shape</th><th>Make it</th><th><code>set_position(x, y)</code> sets…</th></tr>
+    <tr><td>Circle</td><td><code>Circle(radius)</code></td><td>the <strong>center</strong></td></tr>
+    <tr><td>Rectangle</td><td><code>Rectangle(width, height)</code></td><td>the <strong>upper-left corner</strong></td></tr>
+    <tr><td>Line</td><td><code>Line(x1, y1, x2, y2)</code></td><td>both endpoints are given when you make it</td></tr>
+    <tr><td>Text</td><td><code>Text("words")</code></td><td>the <strong>lower-left corner</strong></td></tr>
+  </table></div>
+</section>
+
+<!-- 03 -->
+<section id="center">
+  <h2><span class="n">03</span>Centering</h2>
+  <p>Centering a circle is easy: put its center at <code>get_width()/2, get_height()/2</code>. A rectangle is positioned by its upper-left corner, so that same point puts its <em>corner</em> in the middle and the rectangle hangs down and to the right. Pick a formula for each coordinate of this <code>SIGN_WIDTH</code> × <code>SIGN_HEIGHT</code> rectangle.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: center the sign</div>
+<pre class="code" style="margin-bottom:10px">SIGN_WIDTH = <span class="mono">160</span>
+SIGN_HEIGHT = <span class="mono">100</span>
+sign = Rectangle(SIGN_WIDTH, SIGN_HEIGHT)</pre>
+    <div class="calc"><label>x = <select id="ceX"></select></label></div>
+    <div class="calc"><label>y = <select id="ceY"></select></label></div>
+    <div class="duo">
+      <div><p class="status" id="ceStatus" aria-live="polite"></p><div class="explain" id="ceWhy"></div></div>
+      <div class="canvas" id="ceCanvas" style="max-width:300px"></div>
+    </div>
+  </div>
+  <div class="callout"><p><strong>Half the shape, back from the middle.</strong> To center anything positioned by its corner, start at the middle of the canvas and back up by half the shape’s size: half its width to the left, half its height up. A circle doesn’t need this because it’s already positioned by its center.</p></div>
+</section>
+
+<!-- 04 -->
+<section id="order">
+  <h2><span class="n">04</span>Argument order</h2>
+  <p>With four parameters, the order is easy to mix up, and Python only matches by position. Say you want a blue circle with radius 40 at <code>(300, 400)</code>, using <code>def draw_circle(radius, color, x, y)</code>. Which call is right?</p>
+  <div class="lab">
+    <div class="lab-title">Lab: four calls, one right answer</div>
+    <div class="chips" id="orChips"></div>
+    <div class="duo">
+      <div><div class="pm" id="orPm"></div><div class="explain" id="orWhy"></div></div>
+      <div class="canvas" id="orCanvas" style="max-width:260px"></div>
+    </div>
+  </div>
+  <div class="callout"><p><strong>Read the <code>def</code> line before you call.</strong> Keep the function’s header in view (or in its comment) and fill in the arguments left to right, one per parameter.</p></div>
+</section>
+
+<!-- 05 -->
+<section id="reuse">
+  <h2><span class="n">05</span>Functions using functions</h2>
+  <p>A function doesn’t have to take parameters at all: <code>draw_ground()</code> below always draws the same thing. And a function can call another function. <code>draw_snowman(x)</code> uses <code>draw_circle</code> three times, so one argument decides where all three circles go.</p>
+  <div class="duo">
+<pre class="code" id="snCode"></pre>
+    <div class="canvas" id="snCanvas" style="max-width:260px"></div>
+  </div>
+  <div class="callout"><p><strong>Order on the canvas.</strong> Shapes are drawn in the order they’re added, and later ones go on top. <code>draw_ground()</code> is called first so the snowmen sit on top of it. Add a big shape last and it covers everything under it.</p></div>
+</section>
+
+<!-- 06 -->
+<section id="text">
+  <h2><span class="n">06</span>Putting text on a shape</h2>
+  <p>Text is positioned by its <strong>lower-left corner</strong>, so putting it at a circle’s center makes the text start at the center and sit above-right of it. Nudge it until the number looks centered on the ball.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: center a number on a circle</div>
+    <div class="duo">
+      <div>
+        <pre class="code" id="txCode" style="margin-bottom:10px"></pre>
+        <div class="calc" style="display:grid;grid-template-columns:auto minmax(0,1fr) 40px;gap:4px 8px">
+          <label for="txDx">left / right</label><input type="range" id="txDx" min="-40" max="40" value="0"><b id="txDxv"></b>
+          <label for="txDy">up / down</label><input type="range" id="txDy" min="-40" max="40" value="0"><b id="txDyv"></b>
+        </div>
+        <p class="status" id="txStatus" aria-live="polite"></p>
+        <div class="explain" id="txWhy"></div>
+      </div>
+      <div class="canvas" id="txCanvas" style="max-width:300px"></div>
+    </div>
+  </div>
+  <div class="callout warn"><p><strong><code>Text</code> wants a string.</strong> If your number is in a variable like <code>number</code>, make it text with <code>str(number)</code>, the same <code>str()</code> from 5.2.</p></div>
+</section>
+
+<!-- 07 -->
+<section id="codealong">
+  <h2><span class="n">07</span>Code-along</h2>
+  <p>We build these together in class. Click through the steps: the <span style="color:var(--true);font-weight:600">green</span> lines are what’s new in each step, and the canvas shows what that version draws. Afterward, come back to review them, or copy one into the CodeHS sandbox and change it.</p>
+  <div id="caBox"></div>
+</section>
+
+<!-- 08 -->
+<section id="ap">
+  <h2><span class="n">08</span>On the AP exam</h2>
+  <p>The AP exam doesn’t use graphics, but it does ask about procedures that call other procedures and procedures with no parameters. Trace them the same way: each call runs the whole body, then comes back.</p>
+  <div class="duo">
+<pre class="code"><span class="cm">// AP pseudocode</span>
+<span class="kw">PROCEDURE</span> greet(name)
+{
+   <span class="fn">DISPLAY</span>("Hi")
+   <span class="fn">DISPLAY</span>(name)
+}
+
+<span class="kw">PROCEDURE</span> greetTwice(name)
+{
+   greet(name)
+   greet(name)
+}
+
+greetTwice("Kai")</pre>
+    <div>
+      <p>Displays <code>Hi Kai Hi Kai</code>.</p>
+      <p><code>greetTwice("Kai")</code> stores <code>"Kai"</code> in its <code>name</code>, then calls <code>greet(name)</code>, which gets its <em>own</em> <code>name</code> set to <code>"Kai"</code>. It does that twice.</p>
+    </div>
+  </div>
+  <div class="callout ap"><p><strong>Why procedures?</strong> The exam calls this <em>procedural abstraction</em>: you can use a procedure by knowing what it does and what its parameters are for, without knowing how it does it. That’s exactly how you used <code>draw_circle</code> in the hero lab.</p></div>
+</section>
+
+<!-- 09 -->
+<section id="ex">
+  <h2><span class="n">09</span>Exercises 5.3.4–5.3.6</h2>
+  <p>Read the instructions in CodeHS carefully; they’re the specification you’re graded on, including function names and parameter order. The hints below point you at the right ideas without writing the code for you. Open one only when you’re stuck.</p>
+
+  <h3>5.3.4 Horizontal Lines</h3>
+  <details><summary>Hint 1: name and parameters</summary>
+    <p>The function is <code>horizontal_line</code>, and its parameters are the y location, then the length. Check that against the example: <code>horizontal_line(100, 200)</code> is at y = 100 and 200 long.</p>
+  </details>
+  <details><summary>Hint 2: the two endpoints</summary>
+    <p><code>Line(x1, y1, x2, y2)</code> needs both ends. Every line starts at x = 0. On a horizontal line, both ends have the same y. Where does the line end if it’s <code>length</code> long?</p>
+  </details>
+  <details><summary>Hint 3: nothing shows up?</summary>
+    <p>Making a <code>Line</code> doesn’t draw it; <code>add()</code> does. And the function only runs if you call it: use the three calls from the instructions.</p>
+  </details>
+
+  <h3>5.3.5 Graphics Stop Light</h3>
+  <details><summary>Hint 1: the rectangle</summary>
+    <p>It’s <code>STOPLIGHT_WIDTH</code> by <code>STOPLIGHT_HEIGHT</code>, gray, and centered on the screen. Section 03’s lab is exactly this problem with different constants.</p>
+  </details>
+  <details><summary>Hint 2: draw_circle(y_pos, color)</summary>
+    <p>The starter code has already written the <code>def</code> line. Every light is the same size (<code>LIGHT_RADIUS</code>) and horizontally centered, so only <code>y_pos</code> and <code>color</code> change. Since a circle is positioned by its center, what x puts it in the middle?</p>
+  </details>
+  <details><summary>Hint 3: the three y positions</summary>
+    <p>The yellow light is at the vertical center of the screen. <code>BUFFER</code> is the distance from one light’s center to the next. Red is above yellow, and “above” means a <em>smaller</em> y.</p>
+  </details>
+  <details><summary>Hint 4: lights missing?</summary>
+    <p>If you only see the gray rectangle, it was probably added <em>after</em> the circles and is covering them (section 05).</p>
+  </details>
+
+  <h3>5.3.6 Pool Table</h3>
+  <details><summary>Hint 1: the parameters</summary>
+    <p>Look at the example calls: <code>draw_pool_ball(Color.orange, 5, 100, 100)</code>. That tells you the order: color, number, x, y.</p>
+  </details>
+  <details><summary>Hint 2: two shapes per ball</summary>
+    <p>Each ball is a circle with radius <code>POOL_BALL_RADIUS</code>, plus a white <code>Text</code> using <code>POOL_BALL_FONT</code>. Add the circle first so the number lands on top of it.</p>
+  </details>
+  <details><summary>Hint 3: the number</summary>
+    <p><code>Text</code> wants a string, and the number parameter is an int (section 06). Text is positioned by its lower-left corner, so placing it at the ball’s center isn’t quite right; nudge it left and down like the section 06 lab.</p>
+  </details>
+  <details><summary>Hint 4: reuse</summary>
+    <p>The instructions suggest reusing a <code>draw_circle</code> function. That’s section 05’s idea: your pool ball function can call a circle function, then add the text.</p>
+  </details>
+  <p class="mini">5.3.7 Parameters Badge is a badge for finishing the lesson; there’s nothing to write.</p>
+</section>
+
+<!-- 10 -->
+<section id="quiz">
+  <h2><span class="n">10</span>Predict the output</h2>
+  <p>Decide on your answer before you click. Each answer explains why, so wrong answers are worth reading too.</p>
+  <div class="score" id="score" aria-live="polite">Score: 0 / 0</div>
+  <div id="quizBox"></div>
+  <button id="quizReset">Reset quiz</button>
+</section>
+
+<!-- 11 -->
+<section id="ship">
+  <h2><span class="n">11</span>Before you submit</h2>
+  <p>Run through this list for each exercise. Checks aren’t saved, so it resets when you reload.</p>
+  <div class="checklist">
+    <label><input type="checkbox"> <span>Function names and parameter order match the instructions and example calls.</span></label>
+    <label><input type="checkbox"> <span>Every shape is <code>add()</code>ed, and each function is actually called.</span></label>
+    <label><input type="checkbox"> <span>I know which point each shape’s position sets: circle center, rectangle upper-left, text lower-left.</span></label>
+    <label><input type="checkbox"> <span>Centered things use <code>get_width()</code> and <code>get_height()</code>, not typed-in numbers.</span></label>
+    <label><input type="checkbox"> <span>Background shapes are added before the shapes that go on top of them.</span></label>
+    <label><input type="checkbox"> <span>Every function has a comment saying what it draws and what its parameters mean.</span></label>
+  </div>
+  <p class="next" style="margin-top:28px">Next up: <strong>5.4 Functions and Return Values 1</strong>, where functions send a value back instead of printing it.</p>
+</section>
+</main>
+</div>
+<script src="../js/unit5-shared.js"></script>
+<script src="../js/5-3-functions-and-parameters-3.js"></script>
+</body>
+</html>

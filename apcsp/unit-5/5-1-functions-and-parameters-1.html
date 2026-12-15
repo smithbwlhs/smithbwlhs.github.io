@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5.1 Functions and Parameters 1 — AP CSP Unit 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+<div class="layout">
+<nav id="nav" aria-label="Sections">
+  <a class="home" href="./">← Unit 5</a>
+  <div class="brand">5.1 Functions and Parameters 1</div>
+  <div class="sub">AP CSP · Unit 5: Functions and Parameters</div>
+  <a href="#map"><span class="n">00</span>Lesson map</a>
+  <a href="#anatomy"><span class="n">01</span>Defining a function</a>
+  <a href="#flow"><span class="n">02</span>Calling it: the jump</a>
+  <a href="#args"><span class="n">03</span>Parameters &amp; arguments</a>
+  <a href="#errors"><span class="n">04</span>What can go wrong</a>
+  <a href="#comments"><span class="n">05</span>Commenting functions</a>
+  <a href="#codealong"><span class="n">06</span>Code-along</a>
+  <a href="#ap"><span class="n">07</span>On the AP exam</a>
+  <a href="#ex"><span class="n">08</span>Exercises 5.1.4–5.1.7</a>
+  <a href="#quiz"><span class="n">09</span>Predict the output</a>
+  <a href="#ship"><span class="n">10</span>Before you submit</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div>
+    <h1>Functions and Parameters</h1>
+    <p class="lead">A <strong>function</strong> is a named group of instructions you write once and use whenever you want. A <strong>parameter</strong> lets it work on a different value each time. Think of it as a machine: a value goes in, the function does its job, and something comes out. Type a number and try each machine.</p>
+  </div>
+  <div class="hero-fn">
+    <div class="chips" id="hfChips"></div>
+    <div class="machine">
+      <div><span class="lbl">argument</span><div class="io in"><input id="hfIn" value="7" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Argument"></div></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div><span class="lbl">function body</span><div class="box" id="hfBox"></div></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div><span class="lbl">prints</span><div class="io out" id="hfOut" aria-live="polite"></div></div>
+    </div>
+    <div class="callline" id="hfCall"></div>
+  </div>
+</section>
+
+<!-- 00 -->
+<section id="map">
+  <h2><span class="n">00</span>Lesson map</h2>
+  <p>Here’s how this page lines up with your CodeHS assignments for 5.1. Work through the page first, then do the CodeHS items in order.</p>
+  <div class="scroll"><table>
+    <tr><th>CodeHS item</th><th>What it is</th><th>Where this page helps</th></tr>
+    <tr><td>5.1.1 Functions and Parameters 1</td><td>Video</td><td>01, 02</td></tr>
+    <tr><td>5.1.2 Functions and Parameters Quiz 1</td><td>Check for understanding</td><td>01–03</td></tr>
+    <tr><td>5.1.3 Double Number</td><td>Example</td><td>02</td></tr>
+    <tr><td>5.1.4 Square</td><td>Exercise you write</td><td>03, 07</td></tr>
+    <tr><td>5.1.5 Triple</td><td>Exercise you write</td><td>02, 07</td></tr>
+    <tr><td>5.1.6 Convert Minutes to Seconds</td><td>Exercise you write</td><td>03, 07</td></tr>
+    <tr><td>5.1.7 Make Username</td><td>Exercise you write</td><td>04, 07</td></tr>
+  </table></div>
+</section>
+
+<!-- 01 -->
+<section id="anatomy">
+  <h2><span class="n">01</span>Defining a function</h2>
+  <p>Example <strong>5.1.3 Double Number</strong> starts by <em>defining</em> a function:</p>
+<pre class="code"><span class="kw">def</span> <span class="fn">double_number</span>(x):
+    double_x = <span class="mono">2</span> * x
+    <span class="fn">print</span>(double_x)</pre>
+  <div class="scroll"><table>
+    <tr><th>Part</th><th>Job</th></tr>
+    <tr><td><code>def</code></td><td>Short for <em>define</em>. It tells Python “I’m making a new function.”</td></tr>
+    <tr><td><code>double_number</code></td><td>The function’s <strong>name</strong>. Same rules as variable names: lowercase, underscores, no spaces. Pick a name that says what it does.</td></tr>
+    <tr><td><code>(x)</code></td><td>The <strong>parameter</strong>: a variable that will hold whatever value the function is given.</td></tr>
+    <tr><td><code>:</code> and the indent</td><td>Same rule as <code>if</code> and loops: the indented lines are the function’s <strong>body</strong>.</td></tr>
+  </table></div>
+  <div class="callout warn"><p><strong>Defining a function doesn’t run it.</strong> A <code>def</code> only teaches Python a new command. Nothing inside the body happens until a line <em>calls</em> the function by name, like <code>double_number(5)</code>. A program with only a <code>def</code> prints nothing at all.</p></div>
+  <h3>Why bother?</h3>
+  <ul>
+    <li><strong>Readable:</strong> <code>double_number(price)</code> says what’s happening in plain words.</li>
+    <li><strong>No repeats:</strong> write the steps once, then call them as many times as you like.</li>
+    <li><strong>Reusable:</strong> the same function works for any value you hand it.</li>
+  </ul>
+</section>
+
+<!-- 02 -->
+<section id="flow">
+  <h2><span class="n">02</span>Calling it: the jump</h2>
+  <p>A program normally runs top to bottom, one line after another. A function call <strong>interrupts</strong> that: Python jumps into the function, runs its body, then jumps back to the line right after the call. Step through all of 5.1.3 Double Number and watch where the highlight goes.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: step through 5.1.3 Double Number</div>
+    <div class="stepper2">
+      <div class="src" id="dnSrc"></div>
+      <div class="frames">
+        <div><h4>Main program</h4><div class="vars" id="dnMain"></div></div>
+        <div id="dnFnWrap"><h4>Inside <code>double_number</code></h4><div class="vars" id="dnFn"></div></div>
+        <pre class="term" id="dnOut"></pre>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="primary" id="dnStep">Run next step</button><button id="dnReset">Start over</button></div>
+    <div class="explain" id="dnWhy"></div>
+    <p class="flowkey"><b></b>running now &nbsp; <b style="background:rgba(127,178,229,.5)"></b>waiting for the function to finish</p>
+  </div>
+  <div class="callout"><p><strong>Order matters.</strong> The <code>def</code> has to come before the first call, because Python has to read the definition before it knows the name. That’s why functions usually go at the top of the program, with the calls underneath.</p></div>
+</section>
+
+<!-- 03 -->
+<section id="args">
+  <h2><span class="n">03</span>Parameters and arguments</h2>
+  <p>These two words come up on every quiz, so it’s worth getting them straight:</p>
+  <div class="scroll"><table>
+    <tr><th>Word</th><th>Where you see it</th><th>In 5.1.3</th></tr>
+    <tr><td><strong>Parameter</strong></td><td>In the <code>def</code> line. A variable name that waits for a value.</td><td><code>x</code></td></tr>
+    <tr><td><strong>Argument</strong></td><td>In the call. The actual value handed to the function.</td><td><code>5</code>, <code>12</code>, and <code>y</code></td></tr>
+  </table></div>
+  <p>When you call <code>double_number(12)</code>, the argument 12 is <em>stored in</em> the parameter <code>x</code>, and the body runs with <code>x = 12</code>. The argument can be a number, a variable, or a whole expression. The 5.1.4 instructions ask: <em>does it work for all arguments?</em> Find out.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: call it with anything</div>
+    <div class="chips" id="arFn"></div>
+    <pre class="code" id="arCode" style="margin-bottom:10px"></pre>
+    <p class="mini">The program has already run <code>y = 3</code> and <code>name = "sam"</code>.</p>
+    <div class="prompt"><span id="arLabel">double_number(</span><input id="arIn" type="text" value="12" autocomplete="off" spellcheck="false" aria-label="Argument"><span style="margin:0 8px 0 0">)</span></div>
+    <div class="chips" id="arChips"></div>
+    <div class="pm" id="arPm"></div>
+    <pre class="term" id="arOut" aria-live="polite"></pre>
+    <div class="explain" id="arWhy"></div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="errors">
+  <h2><span class="n">04</span>What can go wrong</h2>
+  <p>Pick a mistake to see what Python does and why.</p>
+  <div class="lab">
+    <div class="lab-title">Lab: function decoder</div>
+    <div class="chips" id="erChips"></div>
+    <pre class="code" id="erCode"></pre>
+    <p class="errmsg" id="erMsg"></p>
+    <div class="explain" id="erWhy" style="margin-top:0"></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="comments">
+  <h2><span class="n">05</span>Commenting functions</h2>
+  <p>Most 5.1 exercises say <em>“Be sure to include comments for all functions that you use or create.”</em> A function comment goes right above the <code>def</code> and says what the function does and what its parameter is for. Someone reading it shouldn’t need to read the body.</p>
+  <div class="duo">
+<pre class="code"><span class="cm"># Prints how many legs a group of</span>
+<span class="cm"># spiders has. num_spiders is how</span>
+<span class="cm"># many spiders are in the group.</span>
+<span class="kw">def</span> <span class="fn">spider_legs</span>(num_spiders):
+    <span class="fn">print</span>(num_spiders * <span class="mono">8</span>)
+
+spider_legs(<span class="mono">3</span>)   <span class="cm"># 24</span></pre>
+<pre class="code"><span class="cm"># Not helpful:</span>
+<span class="cm"># this is a function</span>
+<span class="kw">def</span> <span class="fn">spider_legs</span>(num_spiders):
+    <span class="fn">print</span>(num_spiders * <span class="mono">8</span>)</pre>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="codealong">
+  <h2><span class="n">06</span>Code-along</h2>
+  <p>We build these together in class. Click through the steps: the <span style="color:var(--true);font-weight:600">green</span> lines are what’s new in each step. Afterward, come back to review them, or copy one into the CodeHS sandbox and change it to see what happens.</p>
+  <div id="caBox"></div>
+</section>
+
+<!-- 07 -->
+<section id="ap">
+  <h2><span class="n">07</span>On the AP exam</h2>
+  <p>The AP reference sheet calls a function a <strong>procedure</strong>. It’s defined with <code>PROCEDURE</code> and braces instead of <code>def</code> and indentation, but it works the same way.</p>
+  <div class="duo">
+<pre class="code"><span class="cm"># Python</span>
+<span class="kw">def</span> <span class="fn">double_number</span>(x):
+    double_x = <span class="mono">2</span> * x
+    <span class="fn">print</span>(double_x)
+
+double_number(<span class="mono">5</span>)</pre>
+<pre class="code"><span class="cm">// AP pseudocode</span>
+<span class="kw">PROCEDURE</span> doubleNumber(x)
+{
+   doubleX ← 2 * x
+   <span class="fn">DISPLAY</span>(doubleX)
+}
+
+doubleNumber(5)</pre>
+  </div>
+  <div class="callout ap"><p><strong>Vocabulary the exam uses:</strong> a <em>procedure</em> is a named group of programming instructions that may have parameters and return values. <em>Parameters</em> are input variables of a procedure. <em>Arguments</em> specify the values of the parameters when the procedure is called. A <em>procedure call</em> interrupts the sequential flow of the program, then control comes back to the line after the call.</p></div>
+</section>
+
+<!-- 08 -->
+<section id="ex">
+  <h2><span class="n">08</span>Exercises 5.1.4–5.1.7</h2>
+  <p>Read the instructions in CodeHS carefully; they’re the specification you’re graded on, including the exact function name. The hints below point you at the right ideas without writing the code for you. Open one only when you’re stuck.</p>
+
+  <h3>5.1.4 Square</h3>
+  <details><summary>Hint 1: the shape</summary>
+    <p>It’s 5.1.3 Double Number with a different calculation. The function must be named <code>square</code>, take one parameter, and print the result.</p>
+  </details>
+  <details><summary>Hint 2: squaring</summary>
+    <p>Squaring means multiplying the parameter by <em>itself</em>, not by 2. If <code>square(5)</code> prints 10, you doubled it instead.</p>
+  </details>
+  <details><summary>Hint 3: “your start function”</summary>
+    <p>The instructions mention a <em>start function</em>; that wording comes from the JavaScript version of the course. In Python, just put your calls at the bottom of the program, not indented, after the <code>def</code>.</p>
+  </details>
+  <details><summary>Hint 4: does it work for all arguments?</summary>
+    <p>Test 5, 0, a negative number, and a decimal. Use section 03’s lab to predict each answer first. Then add a comment above the <code>def</code>.</p>
+  </details>
+
+  <h3>5.1.5 Triple</h3>
+  <details><summary>Hint 1: the shape</summary>
+    <p>Same as Double Number with a different multiplier. The name must be exactly <code>triple</code>.</p>
+  </details>
+  <details><summary>Hint 2: testing</summary>
+    <p>Call it at least twice. <code>triple(4)</code> then <code>triple(5)</code> should print 12, then 15, on separate lines. If nothing prints, check that your calls aren’t indented inside the function.</p>
+  </details>
+
+  <h3>5.1.6 Convert Minutes to Seconds</h3>
+  <details><summary>Hint 1: name and parameter</summary>
+    <p>The function is <code>min_to_seconds</code> and its parameter is named <code>minutes</code>. Both names are in the instructions; copy them exactly.</p>
+  </details>
+  <details><summary>Hint 2: the math</summary>
+    <p>How many seconds are in one minute? Multiply by that. <code>min_to_seconds(2)</code> should print exactly <code>120</code>, just the number.</p>
+  </details>
+  <details><summary>Hint 3: testing</summary>
+    <p>Call it at least three times with different arguments, like 1, 2, and 10. Check each answer in your head.</p>
+  </details>
+
+  <h3>5.1.7 Make Username</h3>
+  <details><summary>Hint 1: a string parameter</summary>
+    <p>This parameter, <code>first_name</code>, holds text instead of a number. Arguments are strings in quotes: <code>make_username("maria")</code>.</p>
+  </details>
+  <details><summary>Hint 2: joining with no space</summary>
+    <p>The output is <code>maria_student</code> with no space. A comma in <code>print</code> adds a space (4.9 section 05), so join the two strings with <code>+</code> instead. Section 04’s decoder has this exact bug.</p>
+  </details>
+  <details><summary>Hint 3: testing</summary>
+    <p>Call it with at least three names. Each one should print on its own line ending in <code>_student</code>.</p>
+  </details>
+</section>
+
+<!-- 09 -->
+<section id="quiz">
+  <h2><span class="n">09</span>Predict the output</h2>
+  <p>Decide on your answer before you click. Each answer explains why, so wrong answers are worth reading too.</p>
+  <div class="score" id="score" aria-live="polite">Score: 0 / 0</div>
+  <div id="quizBox"></div>
+  <button id="quizReset">Reset quiz</button>
+</section>
+
+<!-- 10 -->
+<section id="ship">
+  <h2><span class="n">10</span>Before you submit</h2>
+  <p>Run through this list for each exercise. Checks aren’t saved, so it resets when you reload.</p>
+  <div class="checklist">
+    <label><input type="checkbox"> <span>The function name matches the instructions exactly (<code>square</code>, <code>triple</code>, <code>min_to_seconds</code>, <code>make_username</code>).</span></label>
+    <label><input type="checkbox"> <span>The <code>def</code> line has parentheses with one parameter, and ends with a colon.</span></label>
+    <label><input type="checkbox"> <span>The body is indented; the calls at the bottom are not.</span></label>
+    <label><input type="checkbox"> <span>The <code>def</code> comes before the first call.</span></label>
+    <label><input type="checkbox"> <span>I called the function several times with different arguments, and checked every answer.</span></label>
+    <label><input type="checkbox"> <span>There’s a comment above each function saying what it does.</span></label>
+  </div>
+  <p class="next" style="margin-top:28px">Next up: <a href="5-2-functions-and-parameters-2.html"><strong>5.2 Functions and Parameters 2</strong></a>, where a function takes more than one parameter.</p>
+</section>
+</main>
+</div>
+<script src="../js/unit5-shared.js"></script>
+<script src="../js/5-1-functions-and-parameters-1.js"></script>
+</body>
+</html>
