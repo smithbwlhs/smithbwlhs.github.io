@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spades Trainer</title>
+<style>
+:root{--felt:#14532d;--ink:#111827;--paper:#fffdf7;--gold:#facc15;--red:#c81e1e;--good:#22c55e;--ok:#eab308;--bad:#ef4444;--muted:#cbd5e1}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f3d22;color:#f8fafc;line-height:1.5}
+header{position:sticky;top:0;background:#0a2615;padding:.6rem 1rem .5rem;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+h1{margin:0 0 .4rem;font-size:1.25rem}
+h2{margin:.2rem 0 .6rem;font-size:1.15rem;color:var(--gold)}
+h3{margin:.2rem 0 .5rem;font-size:1.05rem}
+nav{display:flex;gap:.4rem;overflow-x:auto}
+nav button,.btn{background:#1f6b3c;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.4rem .9rem;font-size:.92rem;cursor:pointer;white-space:nowrap}
+nav button.active{background:var(--gold);color:#111;font-weight:700}
+.btn.primary{background:var(--gold);color:#111;font-weight:700}
+.btn:disabled{opacity:.5;cursor:default}
+main{max-width:860px;margin:0 auto;padding:1rem}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:1rem;margin-bottom:1rem}
+.small{font-size:.82rem;color:var(--muted)}
+ul{padding-left:1.2rem;margin:.3rem 0}
+li{margin:.25rem 0}
+.card{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:64px;background:var(--paper);color:#111;border-radius:7px;box-shadow:0 2px 4px rgba(0,0,0,.45);font-weight:700;margin:3px;user-select:none;border:3px solid transparent;font-size:.95rem;padding:0;font-family:inherit;vertical-align:middle}
+.card .s{font-size:1.25rem;line-height:1}
+.card.red{color:var(--red)}
+button.card{cursor:pointer;transition:transform .1s}
+button.card:not(:disabled):hover{transform:translateY(-4px)}
+button.card:disabled{opacity:.4;cursor:not-allowed}
+.card.best{border-color:var(--good)}.card.ok{border-color:var(--ok)}.card.bad,.card.illegal{border-color:var(--bad)}
+.card.hint{box-shadow:0 0 0 3px var(--gold),0 2px 4px rgba(0,0,0,.45)}
+.card.win{box-shadow:0 0 0 3px var(--gold)}
+.inline-card{display:inline-block;background:var(--paper);color:#111;border-radius:4px;padding:0 4px;font-weight:700}
+.inline-card.red{color:var(--red)}
+.feedback{margin-top:.7rem;padding:.7rem .8rem;border-radius:8px;border-left:5px solid #888;background:rgba(0,0,0,.25)}
+.feedback.best{border-color:var(--good)}.feedback.ok{border-color:var(--ok)}.feedback.bad,.feedback.illegal{border-color:var(--bad)}
+.trickrow{display:flex;gap:.6rem;flex-wrap:wrap;margin:.5rem 0}
+.played{text-align:center}
+.who{font-size:.75rem;color:var(--muted)}
+.hand{display:flex;flex-wrap:wrap;justify-content:center;margin:.4rem 0}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.bidgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;margin:.5rem 0}
+.bidgrid button{padding:.45rem 0;border-radius:8px;border:none;background:#e5e7eb;color:#111;font-weight:700;cursor:pointer}
+.bidgrid button:hover{background:var(--gold)}
+.table{display:grid;grid-template-columns:1fr 1.8fr 1fr;grid-template-rows:auto 170px auto;gap:.3rem;background:radial-gradient(circle,#1f7a44,#14532d);border-radius:16px;padding:.6rem;border:4px solid #5b3a1a}
+.seat{text-align:center;font-size:.85rem;padding:.2rem;border-radius:8px}
+.seat .name{font-weight:700}
+.seat.active{background:rgba(250,204,21,.18)}
+.seat.active .name{color:var(--gold)}
+.north{grid-column:2;grid-row:1}.west{grid-column:1;grid-row:2;align-self:center}.east{grid-column:3;grid-row:2;align-self:center}.south{grid-column:2;grid-row:3}
+.center{grid-column:2;grid-row:2;position:relative}
+.slot{position:absolute}
+.slot.n{top:0;left:50%;transform:translateX(-50%)}.slot.s{bottom:0;left:50%;transform:translateX(-50%)}
+.slot.w{left:0;top:50%;transform:translateY(-50%)}.slot.e{right:0;top:50%;transform:translateY(-50%)}
+#log{max-height:220px;overflow-y:auto;font-size:.85rem;background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem .7rem}
+#log div{margin:.15rem 0}
+#log i{color:var(--muted)}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem}
+.scorebox{background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem .7rem;font-size:.9rem}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.calc label{font-size:.85rem}
+.calc input{width:100%;padding:.4rem;border-radius:6px;border:none;font-size:1rem}
+table.ref{border-collapse:collapse;width:100%;font-size:.9rem}
+table.ref td,table.ref th{border-bottom:1px solid rgba(255,255,255,.15);padding:.35rem;text-align:left;vertical-align:top}
+.seatmap{display:grid;grid-template-columns:repeat(3,80px);grid-template-rows:repeat(3,40px);gap:4px;justify-content:center;margin:.6rem 0;font-size:.8rem;text-align:center}
+.seatmap div{display:flex;align-items:center;justify-content:center;border-radius:6px}
+.seatmap .us{background:#2563eb}.seatmap .them{background:#9f1239}.seatmap .tbl{background:#166534;border:2px solid #5b3a1a}
+.opts{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.85rem;align-items:center;margin-top:.6rem}
+footer{text-align:center;font-size:.8rem;color:var(--muted);padding:1rem}
+@media (max-width:480px){.card{width:40px;height:58px;margin:2px}.table{grid-template-rows:auto 150px auto}.calc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>♠ Spades Trainer</h1>
+  <nav>
+    <button data-tab="rules" class="active">1 · Rules</button>
+    <button data-tab="scenarios">2 · Scenarios</button>
+    <button data-tab="strategy">3 · Strategy</button>
+    <button data-tab="practice">4 · Practice</button>
+  </nav>
+</header>
+
+<main>
+<!-- ======================= RULES ======================= -->
+<section id="tab-rules">
+  <div class="panel">
+    <h2>The 30-second version</h2>
+    <ul>
+      <li>4 players in <b>2 teams</b>. Your partner sits <b>across</b> from you.</li>
+      <li>Everyone gets 13 cards. Each player <b>bids</b> how many tricks they think they'll win. Partners' bids add up to the <b>team's contract</b>.</li>
+      <li>Play 13 tricks. <b>Spades are always trump</b>: any spade beats any card of another suit.</li>
+      <li>Make your contract → you score points. Fall short → you lose points.</li>
+    </ul>
+    <div class="seatmap">
+      <div></div><div class="us">Partner (N)</div><div></div>
+      <div class="them">West</div><div class="tbl">table</div><div class="them">East</div>
+      <div></div><div class="us">You (S)</div><div></div>
+    </div>
+    <p class="small" style="text-align:center">Play goes clockwise: You → West → Partner → East.</p>
+  </div>
+
+  <div class="panel">
+    <h2>1. Card ranks</h2>
+    <p>In every suit, from high to low: <b>A K Q J 10 9 8 7 6 5 4 3 2</b>. Aces are high.</p>
+    <p>Suits don't outrank each other, <b>except spades</b>, which beat everything else.</p>
+  </div>
+
+  <div class="panel">
+    <h2>2. Bidding</h2>
+    <ul>
+      <li>After the deal, starting with the player to the dealer's left, each player bids one number from 0 to 13.</li>
+      <li>Your bid plus your partner's bid is what your team must win <i>together</i>. If you bid 3 and partner bids 4, your team needs 7 tricks. It doesn't matter which of you takes them.</li>
+      <li><b>Nil</b> (bidding 0) is a special bet that <i>you personally</i> win zero tricks. Your partner still has to make their own bid.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>3. Playing a trick</h2>
+    <ul>
+      <li>The <b>leader</b> plays any card (see the spade rule below). The other three play one card each, clockwise.</li>
+      <li><b>You must follow suit.</b> If hearts were led and you have a heart, you must play a heart.</li>
+      <li>If you have <b>none</b> of the led suit, you may play <i>anything</i>: a spade to trump it, or a throwaway card.</li>
+      <li>The winner of the trick leads the next one.</li>
+    </ul>
+    <h3>Who wins the trick?</h3>
+    <ol>
+      <li>If any spades were played, the <b>highest spade</b> wins.</li>
+      <li>Otherwise, the <b>highest card of the suit that was led</b> wins.</li>
+      <li>A card from any other suit can <b>never</b> win, even an ace.</li>
+    </ol>
+    <p class="small">Practice this in the "Who wins?" drill on the Scenarios tab.</p>
+  </div>
+
+  <div class="panel">
+    <h2>4. Breaking spades</h2>
+    <p>You <b>can't lead a spade</b> until spades are "broken", meaning someone has played a spade on a trick because they had none of the led suit.</p>
+    <p>Exception: if your hand has nothing but spades, you may lead one.</p>
+  </div>
+
+  <div class="panel">
+    <h2>5. Scoring</h2>
+    <table class="ref">
+      <tr><th>Result</th><th>Points</th></tr>
+      <tr><td>Make your contract</td><td><b>+10 × bid</b></td></tr>
+      <tr><td>Each extra trick (an "overtrick", or <b>bag</b>)</td><td>+1 each, and it adds to your bag count</td></tr>
+      <tr><td>Fall short (you're "set")</td><td><b>−10 × bid</b></td></tr>
+      <tr><td>Reaching 10 bags</td><td><b>−100</b>, then the bag count drops by 10</td></tr>
+      <tr><td>Nil made / nil broken</td><td>+100 / −100</td></tr>
+    </table>
+    <p class="small">The game usually goes to 500 points. Some tables play to 250 or 300.</p>
+    <h3>Scoring calculator</h3>
+    <div class="calc">
+      <label>Team bid<input id="cBid" type="number" min="1" max="13" value="6"></label>
+      <label>Tricks taken<input id="cTook" type="number" min="0" max="13" value="8"></label>
+      <label>Bags before<input id="cBags" type="number" min="0" max="9" value="9"></label>
+    </div>
+    <div id="cOut" class="feedback"></div>
+  </div>
+
+  <div class="panel">
+    <h2>6. House rules to ask about</h2>
+    <p>House rules for spades vary a lot. Asking a couple of these at the table makes you look like you know the game:</p>
+    <ul>
+      <li>"What are we playing to, <b>500</b>?"</li>
+      <li>"Are we playing with <b>bags</b>? Is it 10 bags for −100?"</li>
+      <li>"Is <b>blind nil</b> allowed?" (Nil bid before looking at your cards, ±200.)</li>
+      <li>"Does the <b>2♣ lead</b> the first trick?" Some tables require it.</li>
+      <li>"Any <b>jokers</b>?" Some versions add Big and Little Joker as the top two spades.</li>
+      <li>"Is there a <b>minimum team bid</b>?" Some tables require at least 4.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= SCENARIOS ======================= -->
+<section id="tab-scenarios" hidden>
+  <div class="panel">
+    <h2>Play scenarios</h2>
+    <p class="small">Tap the card you'd play. Green = best, yellow = OK, red = weak or not allowed. You can tap more than one card to see why each works or doesn't.</p>
+    <div id="scenario"></div>
+  </div>
+  <div class="panel">
+    <h2>Drill: Who wins the trick?</h2>
+    <p class="small">Tap the card that wins. <span id="wwStreak"></span></p>
+    <div id="whowins"></div>
+  </div>
+  <div class="panel">
+    <h2>Drill: What would you bid?</h2>
+    <p class="small">Look at the hand and pick a bid. Then compare it with the counting method from the Strategy tab.</p>
+    <div id="biddrill"></div>
+  </div>
+</section>
+
+<!-- ======================= STRATEGY ======================= -->
+<section id="tab-strategy" hidden>
+  <div class="panel">
+    <h2>Counting your bid</h2>
+    <p>Count the tricks you're fairly sure to win:</p>
+    <table class="ref">
+      <tr><th>Holding</th><th>Count</th></tr>
+      <tr><td>A♠</td><td>1</td></tr>
+      <tr><td>K♠ with at least 1 other spade</td><td>1</td></tr>
+      <tr><td>Q♠ with at least 2 other spades</td><td>1</td></tr>
+      <tr><td>Each spade beyond your 3rd</td><td>1 each</td></tr>
+      <tr><td>Ace of another suit</td><td>1</td></tr>
+      <tr><td>King of another suit with 1–3 other cards in that suit</td><td>1 (½ if the suit is long; 0 if the king is alone)</td></tr>
+      <tr><td>No cards in a suit (void) and 3+ spades</td><td>+1 (you can trump that suit)</td></tr>
+      <tr><td>One card in a suit (singleton) and 3+ spades</td><td>+½</td></tr>
+    </table>
+    <ul>
+      <li>When in doubt, <b>bid low</b>. Going set costs a lot more than a bag or two.</li>
+      <li>The four bids usually add up to about 10–12. If they add up to 13 or more, every trick will be a fight.</li>
+      <li>If you bid last, factor in your partner's bid. A strong partner bid means you can stay conservative.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Playing the cards</h2>
+    <ul>
+      <li><b>Second hand low.</b> When an opponent leads and you play second, play low. Your partner still plays after you.</li>
+      <li><b>Third hand high</b>, but only as high as you need. If your partner led and is losing, try to win the trick. With touching cards (K and Q), play the lower one.</li>
+      <li><b>Fourth hand:</b> win as cheaply as you can, or throw your lowest card.</li>
+      <li><b>Cash your aces early.</b> The longer you wait, the more likely someone runs out of that suit and trumps your ace.</li>
+      <li><b>Never trump your partner's winning trick.</b> Throw away junk instead.</li>
+      <li><b>Trump the opponents' tricks with your lowest spade</b> that still wins.</li>
+      <li><b>Create voids.</b> When you're throwing junk, get rid of your short suits. Once a suit is gone, you can trump it.</li>
+      <li><b>Count the spades.</b> There are 13. Keep track of which high cards have already been played so you know when your K or Q has become the top card left (the "boss").</li>
+      <li><b>Lead suits your partner is out of</b> so they can trump. Avoid leading suits the opponents are out of.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Team play &amp; scoring smarts</h2>
+    <ul>
+      <li>Priorities: <b>1) make your contract, 2) set the opponents, 3) avoid bags.</b></li>
+      <li>Once you've made your bid, think about <b>ducking</b> (playing low on purpose) so extra tricks become the other team's bags.</li>
+      <li>If the opponents are one trick short of their bid, <b>go all out to set them</b>. That turns their +points into −points.</li>
+      <li><b>Covering a nil:</b> if your partner bid nil, win tricks with high cards so they can safely play their high cards underneath yours.</li>
+      <li><b>Bid nil only</b> with no aces or kings, 3 or fewer spades (all low), and several low cards in each suit.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Table manners</h2>
+    <ul>
+      <li>No "table talk": don't hint about your hand or groan when your partner plays a card.</li>
+      <li>Say your bid plainly ("I'll go three"). Don't explain why.</li>
+      <li>Play in turn and leave the trick on the table until everyone has seen it.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Cheat sheet for the night before</h2>
+    <ol>
+      <li>Follow suit if you can. Spades beat everything.</li>
+      <li>Don't lead spades until they're broken.</li>
+      <li>Count aces, guarded kings, high spades, and long spades for your bid. Then shade it down.</li>
+      <li>Second hand low, third hand high.</li>
+      <li>Cash aces early.</li>
+      <li>Don't trump your partner. Do trump the opponents, cheaply.</li>
+      <li>Throw away cards from short suits to create voids.</li>
+      <li>Contract first, set them second, dodge bags third.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= PRACTICE ======================= -->
+<section id="tab-practice" hidden>
+  <div class="panel">
+    <h2>Practice table</h2>
+    <p class="small">You and your bot partner (North) play against West and East. Legal cards light up on your turn. Tap <b>Hint</b> to see what basic strategy suggests and why.</p>
+    <div class="scores" id="scoreboard"></div>
+    <div class="table">
+      <div class="seat north" id="seat-2"></div>
+      <div class="seat west" id="seat-1"></div>
+      <div class="center"><div class="slot n" id="slot-n"></div><div class="slot w" id="slot-w"></div><div class="slot e" id="slot-e"></div><div class="slot s" id="slot-s"></div></div>
+      <div class="seat east" id="seat-3"></div>
+      <div class="seat south" id="seat-0"></div>
+    </div>
+    <div class="hand" id="myhand"></div>
+    <div id="controls"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="optWhy" checked> Explain bot plays</label>
+      <label><input type="checkbox" id="optAuto"> Always show hint</label>
+      <label>Game to <select id="optTarget"><option>250</option><option selected>300</option><option>500</option></select></label>
+      <button class="btn" id="btnNewGame">New game</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Play-by-play</h3>
+    <div id="log"></div>
+  </div>
+</section>
+</main>
+<footer>Spades Trainer · single-file HTML/JS · drop it in a GitHub Pages repo as <code>index.html</code></footer>
+
+<script>
+/* ===================== Card basics ===================== */
+const SUITS = ['S','H','D','C'];
+const SYM = {S:'♠',H:'♥',D:'♦',C:'♣'};
+const SUIT_NAME = {S:'spades',H:'hearts',D:'diamonds',C:'clubs'};
+const FACE = {11:'J',12:'Q',13:'K',14:'A'};
+const $ = sel => document.querySelector(sel);
+const rl = r => FACE[r] || String(r);
+const isRed = c => c.s==='H' || c.s==='D';
+const key = c => c.r + c.s;
+const cardText = c => rl(c.r) + SYM[c.s];
+const cardSpan = c => `<span class="inline-card ${isRed(c)?'red':''}">${cardText(c)}</span>`;
+function C(str){ const s=str.slice(-1), r=str.slice(0,-1); const m={J:11,Q:12,K:13,A:14}; return {s, r: m[r] || parseInt(r,10)}; }
+function cardEl(c, opts={}){
+  const d = document.createElement(opts.tag || 'div');
+  d.className = 'card' + (isRed(c)?' red':'') + (opts.cls?' '+opts.cls:'');
+  d.innerHTML = `<span class="r">${rl(c.r)}</span><span class="s">${SYM[c.s]}</span>`;
+  d.setAttribute('aria-label', `${rl(c.r)} of ${SUIT_NAME[c.s]}`);
+  return d;
+}
+function fullDeck(){ const d=[]; for(const s of SUITS) for(let r=2;r<=14;r++) d.push({s,r}); return d; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const ORDER = {S:0,H:1,C:2,D:3};
+function sortHand(h){ return h.sort((a,b)=> ORDER[a.s]-ORDER[b.s] || b.r-a.r); }
+const rand = n => Math.floor(Math.random()*n);
+
+/* ===================== Rules engine ===================== */
+function trickWinner(plays){
+  let best = plays[0];
+  for(const pl of plays.slice(1)){
+    const c=pl.c, b=best.c;
+    if(c.s===b.s && c.r>b.r) best=pl;
+    else if(c.s==='S' && b.s!=='S') best=pl;
+  }
+  return best;
+}
+function legalMoves(hand, trick, spadesBroken){
+  if(trick.length===0){
+    if(spadesBroken || hand.every(c=>c.s==='S')) return hand.slice();
+    return hand.filter(c=>c.s!=='S');
+  }
+  const lead = trick[0].c.s;
+  const f = hand.filter(c=>c.s===lead);
+  return f.length ? f : hand.slice();
+}
+function estimateBid(hand){
+  const by={S:[],H:[],D:[],C:[]}; hand.forEach(c=>by[c.s].push(c.r));
+  const notes=[]; let t=0; const n=by.S.length;
+  if(by.S.includes(14)){ t+=1; notes.push('A♠ → 1'); }
+  if(by.S.includes(13)){ if(n>=2){ t+=1; notes.push('K♠ with another spade → 1'); } else notes.push('K♠ alone → 0 (the A♠ can catch it)'); }
+  if(by.S.includes(12)){ if(n>=3){ t+=1; notes.push('Q♠ with 2+ other spades → 1'); } else notes.push('Q♠ without 2 other spades → 0'); }
+  if(n>3){ t+=n-3; notes.push(`${n} spades: ${n-3} extra for length beyond 3 → ${n-3}`); }
+  for(const s of ['H','D','C']){
+    const L=by[s].length;
+    if(by[s].includes(14)){ t+=1; notes.push(`A${SYM[s]} → 1`); }
+    if(by[s].includes(13)){
+      if(L===1) notes.push(`K${SYM[s]} alone → 0 (the ace will catch it)`);
+      else if(L<=4){ t+=1; notes.push(`K${SYM[s]} with ${L-1} other ${SUIT_NAME[s]} → 1`); }
+      else { t+=0.5; notes.push(`K${SYM[s]} in a long suit (${L}) → ½ (it may get trumped)`); }
+    }
+    if(L===0 && n>=3){ t+=1; notes.push(`No ${SUIT_NAME[s]} (void) and ${n} spades → 1 (you can trump)`); }
+    else if(L===1 && n>=3 && !by[s].includes(14) && !by[s].includes(13)){ t+=0.5; notes.push(`Only one ${SUIT_NAME[s].slice(0,-1)} (singleton) and ${n} spades → ½`); }
+  }
+  return {raw:t, bid:Math.floor(t), notes};
+}
+
+/* ===================== Tabs ===================== */
+function showTab(id){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
+  document.querySelectorAll('main > section').forEach(s=> s.hidden = s.id!=='tab-'+id);
+  window.scrollTo(0,0);
+  if(id==='practice' && !G) newGame();
+}
+document.querySelectorAll('nav button').forEach(b=> b.onclick=()=>showTab(b.dataset.tab));
+
+/* ===================== Scoring calculator ===================== */
+function calc(){
+  const bid=+$('#cBid').value||0, took=+$('#cTook').value||0, bags0=+$('#cBags').value||0;
+  let pts=0, lines=[], bags=bags0;
+  if(took>=bid){
+    const over=took-bid; pts=10*bid+over; bags+=over;
+    lines.push(`Made the contract: 10 × ${bid} = ${10*bid}` + (over?`, plus ${over} overtrick${over>1?'s':''} (+${over}, and ${over} bag${over>1?'s':''})`:''));
+  } else { pts=-10*bid; lines.push(`Set! Took ${took} of ${bid}: −10 × ${bid} = −${10*bid}. Overtricks don't matter when you're set.`); }
+  if(bags>=10){ pts-=100; bags-=10; lines.push(`Bags reached ${bags+10}: −100 penalty, and the count drops to ${bags}`); }
+  $('#cOut').className='feedback '+(pts>=0?'best':'bad');
+  $('#cOut').innerHTML = lines.join('<br>') + `<br><b>Points this hand: ${pts>=0?'+':''}${pts} · Bags now: ${bags}</b>`;
+}
+['#cBid','#cTook','#cBags'].forEach(s=>$(s).addEventListener('input',calc)); calc();
+
+/* ===================== Scenarios ===================== */
+const ILLEGAL_FOLLOW = {g:'illegal', m:"Not allowed. You have a card in the suit that was led, so you must follow suit. You can only play a different suit when you have none of the led suit."};
+const SCEN = [
+ {title:'Second hand low', lesson:'Following suit', setup:'East (an opponent) leads a heart. You play second, then West, then your partner plays last.',
+  trick:[{who:'East',c:'10H'}], hand:['QH','4H','AS','KD','7C'],
+  answers:{'4H':{g:'best',m:"You have hearts, so you must play one. Playing low is the classic second-hand-low move. Your partner plays last and sees every card, so let them decide whether to win the trick. Your ♥Q stays in your hand for later."},
+           'QH':{g:'ok',m:"Legal, and it beats the 10. But West or your partner may hold the K or A, so your queen could get captured. With your partner playing last, you don't need to spend it."}},
+  def:ILLEGAL_FOLLOW},
+ {title:'Third hand high (but only as high as needed)', lesson:'Helping your partner', setup:'Your partner leads a low diamond and East beats it with the 9. You play third. West plays last.',
+  trick:[{who:'Partner',c:'3D'},{who:'East',c:'9D'}], hand:['KD','QD','4D','8C','6S'],
+  answers:{'QD':{g:'best',m:"The Q beats the 9 just as well as the K does. If West has the A, they would take either card, so spend the cheaper one. Then your K becomes the top diamond once the A is gone."},
+           'KD':{g:'ok',m:"This does the same job, but the Q is cheaper. When you hold touching cards like the K and Q, play the lower one."},
+           '4D':{g:'bad',m:"This lets East win with just a 9. When your partner's card is losing, the third player should try to win."}},
+  def:ILLEGAL_FOLLOW},
+ {title:"Don't trump your partner", lesson:'Out of the led suit', setup:"West leads a club, your partner wins it with the A♣, and East follows. You have no clubs, so you can play anything.",
+  trick:[{who:'West',c:'6C'},{who:'Partner',c:'AC'},{who:'East',c:'9C'}], hand:['JS','3S','QD','8D','2H'],
+  answers:{'2H':{g:'best',m:"Your partner is already winning, so throw away your lowest junk card. Bonus: it was your only heart. Now you're void in hearts and can trump them later."},
+           '8D':{g:'ok',m:"Fine, because your partner still wins. But the ♥2 was better. Throwing your only heart leaves you void in that suit so you can trump it later."},
+           'QD':{g:'bad',m:"Your partner is already winning. Throwing away a queen wastes a card that could win a trick later."},
+           '3S':{g:'bad',m:"Trumping your own partner's winning trick wastes a spade and gains your team nothing. Save trump for the opponents' tricks."},
+           'JS':{g:'bad',m:"Trumping your own partner's winning trick wastes a spade, a good one in this case, and gains your team nothing."}}},
+ {title:'Trump the opponents cheaply', lesson:'Out of the led suit', setup:"West leads the A♦. Your partner and East follow. You're out of diamonds.",
+  trick:[{who:'West',c:'AD'},{who:'Partner',c:'4D'},{who:'East',c:'7D'}], hand:['KS','2S','9H','5C'],
+  answers:{'2S':{g:'best',m:"An opponent is winning and you're void, so trump. Any spade beats any diamond, so use your lowest one. The ♠2 wins this trick just as well as the K."},
+           'KS':{g:'ok',m:"You win the trick, but you've spent the K♠, which could win a trick on its own later. Use the smallest spade that wins."},
+           '9H':{g:'bad',m:"This lets West keep a trick you could have taken. When the opponents are winning and you have none of the led suit, take the trick with a spade."},
+           '5C':{g:'bad',m:"This lets West keep a trick you could have taken. When the opponents are winning and you have none of the led suit, take the trick with a spade."}}},
+ {title:"Spades aren't broken yet", lesson:'Breaking spades', setup:"You won the last trick, so you lead. Nobody has played a spade yet this hand.",
+  trick:[], hand:['AS','KS','QS','3H','JC','4C'],
+  answers:{'3H':{g:'best',m:"You can't lead spades yet. Leading your only heart is a smart choice: once it's gone you're void in hearts, and your big spades can trump hearts later."},
+           'JC':{g:'ok',m:"Legal, but leading your only heart was stronger. It gets rid of that suit so you can trump hearts with your big spades."},
+           '4C':{g:'ok',m:"Legal, but leading your only heart was stronger. It gets rid of that suit so you can trump hearts with your big spades."}},
+  def:{g:'illegal',m:"Not allowed yet. Nobody can lead a spade until someone has played one on another suit (that's what breaks spades), unless their hand has nothing but spades."}},
+ {title:'Cash your aces early', lesson:'Leading', setup:"You're leading early in the hand. Spades are already broken.",
+  trick:[], hand:['7S','AH','6H','2H','AC','8C','5D'],
+  answers:{'AH':{g:'best',m:"Aces win the first time a suit is played. If you wait too long, someone will run out of that suit and trump your ace. Take the sure trick now."},
+           'AC':{g:'best',m:"Aces win the first time a suit is played. If you wait too long, someone will run out of that suit and trump your ace. Take the sure trick now."},
+           '7S':{g:'ok',m:"Legal, because spades are broken. Leading spades does pull trump out of everyone's hands, but your aces are safer, sure tricks. Cash those first."}},
+  def:{g:'ok',m:"Legal, but you're risking your aces. Early in a hand, cashing an ace is usually a free trick."}},
+ {title:"Cover your partner's nil", lesson:'Nil bids', setup:"Your partner bid nil (zero tricks). East leads a heart. After you, West plays, then your partner.",
+  trick:[{who:'East',c:'8H'}], hand:['AH','3H','5C','9S'],
+  answers:{'AH':{g:'best',m:"Win with the ace. Now no heart can beat it, so your partner can safely play a high heart underneath. Protecting a nil is worth 100 points."},
+           '3H':{g:'bad',m:"This is risky. If your partner has only high hearts, they may be forced to win the trick and break their nil, which costs 100 points."}},
+  def:ILLEGAL_FOLLOW},
+ {title:'Dodge the bag', lesson:'Bags', setup:"Late in the hand. Your team bid 5 and already has 5. The opponents bid 6 and already have 6. West leads the ♣10, and your partner and East play low.",
+  trick:[{who:'West',c:'10C'},{who:'Partner',c:'3C'},{who:'East',c:'4C'}], hand:['KC','2C','6D'],
+  answers:{'2C':{g:'best',m:"Both teams have made their bids, so any extra trick only adds a bag. Let West keep this one so the bag goes to them. Ten bags costs 100 points."},
+           'KC':{g:'ok',m:"You win the trick, but it's an overtrick: +1 point and +1 bag. Bags add up, and 10 of them cost 100 points."}},
+  def:ILLEGAL_FOLLOW},
+ {title:'Set them!', lesson:'Defense', setup:"Two tricks left. The opponents bid 7 and have 6, so they need one more. West leads the ♥J, and your partner and East play low.",
+  trick:[{who:'West',c:'JH'},{who:'Partner',c:'2H'},{who:'East',c:'5H'}], hand:['QH','3H'],
+  answers:{'QH':{g:'best',m:"Win it. If the opponents fall short, they lose 70 points instead of gaining 70. Setting them is worth far more than avoiding one bag."},
+           '3H':{g:'bad',m:"West's jack wins, the opponents reach 7 tricks, and they score +70. When you can set them, go for it."}}}
+];
+const GRADE_LABEL = {best:'✅ Best play', ok:'🟡 Legal, but not the best', bad:'❌ Weak play', illegal:'🚫 Not allowed'};
+let si=0;
+function renderScenario(){
+  const sc=SCEN[si], root=$('#scenario');
+  root.innerHTML = `<div class="small">Scenario ${si+1} of ${SCEN.length} · ${sc.lesson}</div><h3>${sc.title}</h3><p>${sc.setup}</p>`;
+  if(sc.trick.length){
+    const lab=document.createElement('div'); lab.className='small'; lab.textContent='Cards played so far:'; root.appendChild(lab);
+    const row=document.createElement('div'); row.className='trickrow';
+    sc.trick.forEach(x=>{ const w=document.createElement('div'); w.className='played'; w.innerHTML=`<div class="who">${x.who}</div>`; w.appendChild(cardEl(C(x.c))); row.appendChild(w); });
+    root.appendChild(row);
+  } else { const p=document.createElement('p'); p.className='small'; p.textContent="You're leading, so no cards have been played yet."; root.appendChild(p); }
+  const q=document.createElement('div'); q.innerHTML='<b>Your hand. Which card do you play?</b>'; root.appendChild(q);
+  const hand=document.createElement('div'); hand.className='hand'; root.appendChild(hand);
+  const fb=document.createElement('div'); root.appendChild(fb);
+  sc.hand.forEach(code=>{
+    const b=cardEl(C(code),{tag:'button'});
+    b.onclick=()=>{ const a=sc.answers[code]||sc.def; b.classList.remove('best','ok','bad','illegal'); b.classList.add(a.g); fb.className='feedback '+a.g; fb.innerHTML=`<b>${GRADE_LABEL[a.g]}</b><br>${a.m}`; };
+    hand.appendChild(b);
+  });
+  const nav=document.createElement('div'); nav.className='row'; nav.style.marginTop='.7rem';
+  const prev=document.createElement('button'); prev.className='btn'; prev.textContent='← Previous'; prev.disabled=si===0; prev.onclick=()=>{si--;renderScenario();};
+  const next=document.createElement('button'); next.className='btn primary'; next.textContent= si===SCEN.length-1?'Start over':'Next →'; next.onclick=()=>{si=(si+1)%SCEN.length;renderScenario();};
+  nav.append(prev,next); root.appendChild(nav);
+}
+renderScenario();
+
+/* ===================== Who-wins drill ===================== */
+let wwStreak=0;
+function newWhoWins(){
+  const deck=shuffle(fullDeck());
+  const take = pred => { const i=deck.findIndex(pred); return deck.splice(i,1)[0]; };
+  const leadSuit = Math.random()<0.15 ? 'S' : ['H','D','C'][rand(3)];
+  const cards=[take(c=>c.s===leadSuit)];
+  for(let i=0;i<3;i++){
+    const roll=Math.random();
+    let pred;
+    if(roll<0.55) pred=c=>c.s===leadSuit;
+    else if(roll<0.8 && leadSuit!=='S') pred=c=>c.s==='S';
+    else pred=c=>c.s!==leadSuit;
+    cards.push(take(pred));
+  }
+  const names=['You','West','Partner','East']; const start=rand(4);
+  const plays=cards.map((c,i)=>({p:(start+i)%4, c}));
+  const win=trickWinner(plays);
+  const root=$('#whowins'); root.innerHTML='';
+  const row=document.createElement('div'); row.className='trickrow';
+  const fb=document.createElement('div');
+  let answered=false;
+  plays.forEach((pl,i)=>{
+    const w=document.createElement('div'); w.className='played';
+    w.innerHTML=`<div class="who">${i===0?'Led by ':''}${names[pl.p]}</div>`;
+    const b=cardEl(pl.c,{tag:'button'});
+    b.onclick=()=>{
+      const right = pl===win;
+      b.classList.add(right?'best':'bad');
+      if(!answered){ wwStreak = right? wwStreak+1 : 0; $('#wwStreak').textContent = `Streak: ${wwStreak}`; }
+      answered=true;
+      const lead=plays[0].c.s, spadePlayed=plays.some(x=>x.c.s==='S');
+      let why;
+      if(lead==='S') why=`Spades were led, so the highest spade wins: ${cardSpan(win.c)}.`;
+      else if(spadePlayed) why=`${SUIT_NAME[lead][0].toUpperCase()+SUIT_NAME[lead].slice(1)} were led, but someone trumped with a spade. The highest spade wins: ${cardSpan(win.c)}.`;
+      else why=`No spades were played, so the highest ${SUIT_NAME[lead].slice(0,-1)} (the suit that was led) wins: ${cardSpan(win.c)}. Cards of other suits can't win.`;
+      fb.className='feedback '+(right?'best':'bad');
+      fb.innerHTML=`<b>${right?'✅ Correct!':'❌ Not quite.'}</b> ${why}`;
+    };
+    w.appendChild(b); row.appendChild(w);
+  });
+  const nb=document.createElement('button'); nb.className='btn primary'; nb.textContent='New trick'; nb.style.marginTop='.6rem'; nb.onclick=newWhoWins;
+  root.append(row,fb,nb);
+}
+newWhoWins();
+
+/* ===================== Bid drill ===================== */
+function newBidDrill(){
+  const hand=sortHand(shuffle(fullDeck()).slice(0,13));
+  const root=$('#biddrill'); root.innerHTML='';
+  const h=document.createElement('div'); h.className='hand'; hand.forEach(c=>h.appendChild(cardEl(c))); root.appendChild(h);
+  const grid=document.createElement('div'); grid.className='bidgrid';
+  const fb=document.createElement('div');
+  for(let b=0;b<=13;b++){
+    const btn=document.createElement('button'); btn.textContent=b; grid.appendChild(btn);
+    btn.onclick=()=>{
+      const e=estimateBid(hand); const diff=b-e.bid;
+      const g = Math.abs(diff)<=1 ? 'best' : (Math.abs(diff)===2?'ok':'bad');
+      const verdict = diff===0?'Exactly what the counting method says.' : Math.abs(diff)<=1 ? 'Close enough. Bidding is part judgment.' : diff>0 ? 'That looks too high. You risk getting set.' : 'That looks too low. You\'ll likely collect bags.';
+      fb.className='feedback '+g;
+      fb.innerHTML=`<b>You bid ${b}. The counting method says about ${e.bid}</b> (raw count ${e.raw}). ${verdict}<ul>${e.notes.map(n=>`<li>${n}</li>`).join('')||'<li>No sure tricks found.</li>'}</ul>`;
+    };
+  }
+  const nb=document.createElement('button'); nb.className='btn primary'; nb.textContent='New hand'; nb.onclick=newBidDrill;
+  root.append(grid,fb,nb);
+}
+newBidDrill();
+
+/* ===================== Practice game ===================== */
+const NAMES=['You','West','Partner','East'];
+const LABELS=['You (South)','West','Partner (North)','East'];
+const SLOT=['s','w','n','e'];
+const TEAM_SEATS=[[0,2],[1,3]];
+let G=null;
+const DELAY={bid:500, play:700, trick:1400};
+
+function lowest(arr){ return arr.reduce((a,b)=> b.r<a.r?b:a); }
+function highest(arr){ return arr.reduce((a,b)=> b.r>a.r?b:a); }
+function lowestJunk(arr, hand){
+  const ns=arr.filter(c=>c.s!=='S'); const pool=ns.length?ns:arr;
+  const count=s=>hand.filter(c=>c.s===s).length;
+  return pool.reduce((a,b)=> (b.r<a.r || (b.r===a.r && count(b.s)<count(a.s))) ? b : a);
+}
+
+/* Basic-strategy player: returns {c, why}. Used for bots and for your hints. */
+function choosePlay(p){
+  const hand=G.hands[p], trick=G.trick, legal=legalMoves(hand,trick,G.spadesBroken);
+  const partner=(p+2)%4, isNil=G.bids[p]===0, partnerNil=G.bids[partner]===0;
+  if(legal.length===1) return {c:legal[0], why:'Only one legal card.'};
+  if(trick.length===0){
+    if(isNil) return {c:lowest(legal), why:'Nil bid: lead your lowest card so you don\'t win the trick.'};
+    const nonS=legal.filter(c=>c.s!=='S');
+    const aces=nonS.filter(c=>c.r===14);
+    if(aces.length) return {c:aces[0], why:'Cash a side-suit ace early. It wins now, but later someone may be out of that suit and trump it.'};
+    const kings=nonS.filter(c=>c.r===13 && G.played.has('14'+c.s));
+    if(kings.length) return {c:kings[0], why:'The ace of this suit is already gone, so this king is now the top card (the "boss").'};
+    if(!nonS.length){
+      const hi=highest(legal);
+      return {c:hi, why: hi.r>=13 ? 'Only spades left. Lead your top spade to pull out the other players\' trump.' : 'Only spades left, so you have to lead one.'};
+    }
+    const bySuit={}; nonS.forEach(c=>(bySuit[c.s]=bySuit[c.s]||[]).push(c));
+    const counts=s=>hand.filter(c=>c.s===s).length;
+    const suit=Object.keys(bySuit).sort((a,b)=>counts(a)-counts(b))[0];
+    return {c:lowest(bySuit[suit]), why:`Lead low from your shortest side suit (${SUIT_NAME[suit]}). Once it's gone, you can trump it.`};
+  }
+  const lead=trick[0].c.s;
+  const win=trickWinner(trick);
+  const partnerWinning=win.p===partner;
+  const partnerStillToPlay=!trick.some(t=>t.p===partner);
+  const beats=c=>trickWinner([...trick,{p,c}]).p===p;
+  const winners=legal.filter(beats);
+  const following=hand.some(c=>c.s===lead);
+
+  if(isNil){
+    const losers=legal.filter(c=>!beats(c));
+    if(losers.length) return {c:highest(losers), why:'Nil bid: get rid of your highest card that still loses this trick.'};
+    return {c:lowest(legal), why:'Nil bid: every card you have wins here. Play the lowest and hope someone beats it.'};
+  }
+  if(partnerNil && partnerWinning && winners.length) return {c:lowest(winners), why:'Your partner bid nil but is winning this trick. Overtake to save the nil.'};
+  if(partnerNil && partnerStillToPlay && winners.length) return {c:highest(winners), why:'Your partner bid nil and plays after you. Win high so they can safely play under you.'};
+
+  if(following){
+    if(partnerWinning) return {c:lowest(legal), why:'Your partner is already winning. Play low and save your good cards.'};
+    if(trick.length===1) return {c:lowest(legal), why:'Second hand low: your partner still plays after you, so save your high cards.'};
+    if(winners.length) return {c:lowest(winners), why: trick.length===2 ? 'Third hand high, but only as high as needed. Win with the cheapest card that beats the current winner.' : 'Last to play: win with the cheapest card that does the job.'};
+    return {c:lowest(legal), why:'You can\'t win this trick, so play your lowest card.'};
+  }
+  if(partnerWinning) return {c:lowestJunk(legal,hand), why:'Your partner is winning, so don\'t trump them. Throw away your least useful card.'};
+  const sw=winners.filter(c=>c.s==='S');
+  if(sw.length) return {c:lowest(sw), why:'You\'re out of the led suit and the opponents are winning. Trump with your lowest spade that wins.'};
+  return {c:lowestJunk(legal,hand), why:'You can\'t win this trick. Throw away your least useful card, ideally from a short suit.'};
+}
+
+function teamBid(t){ return TEAM_SEATS[t].reduce((s,p)=> s + (G.bids[p]||0), 0); }
+function teamTricks(t){ return TEAM_SEATS[t].reduce((s,p)=> s + G.tricks[p], 0); }
+function log(html){ G.log.push(html); }
+
+function newGame(){
+  G={score:[0,0], bags:[0,0], dealer:rand(4), handNo:0, over:false, target:+$('#optTarget').value, gen:0};
+  newHand();
+}
+function newHand(){
+  G.gen++;
+  const d=shuffle(fullDeck());
+  G.hands=[0,1,2,3].map(i=>sortHand(d.slice(i*13,i*13+13)));
+  G.bids=[null,null,null,null]; G.tricks=[0,0,0,0]; G.trick=[]; G.spadesBroken=false; G.played=new Set();
+  G.log=[]; G.phase='bid'; G.handNo++; G.bidTurn=(G.dealer+1)%4; G.bidsMade=0; G.hint=null; G.summary=null;
+  log(`<b>Hand ${G.handNo}.</b> ${NAMES[G.dealer]} dealt. ${NAMES[G.bidTurn]} bid${G.bidTurn===0?'':'s'} first.`);
+  renderGame(); bidStep();
+}
+function later(fn, ms){ const gen=G.gen; setTimeout(()=>{ if(G && G.gen===gen) fn(); }, ms); }
+function bidStep(){
+  if(G.bidsMade===4){
+    G.phase='play'; G.leader=G.turn=(G.dealer+1)%4;
+    log(`Contracts: your team ${teamBid(0)}, opponents ${teamBid(1)}. ${NAMES[G.turn]} lead${G.turn===0?'':'s'} first.`);
+    renderGame(); playStep(); return;
+  }
+  if(G.bidTurn===0){ renderGame(); return; }
+  later(()=>{ const p=G.bidTurn; makeBid(p, Math.max(1, estimateBid(G.hands[p]).bid)); }, DELAY.bid);
+}
+function makeBid(p,b){
+  G.bids[p]=b; G.bidsMade++; G.bidTurn=(p+1)%4;
+  log(`${NAMES[p]} bid${p===0?'':'s'} ${b===0?'<b>Nil</b>':b}.`);
+  renderGame(); bidStep();
+}
+function playStep(){
+  if(G.phase!=='play') return;
+  if(G.trick.length===4) return resolveTrick();
+  if(G.turn===0){ G.hint = $('#optAuto').checked ? choosePlay(0) : null; renderGame(); return; }
+  later(()=>{ const p=G.turn; const ch=choosePlay(p); playCard(p,ch.c,ch.why); }, DELAY.play);
+}
+function playCard(p,c,why){
+  const h=G.hands[p]; h.splice(h.findIndex(x=>x.s===c.s&&x.r===c.r),1);
+  const leading=G.trick.length===0;
+  G.trick.push({p,c}); G.played.add(key(c)); G.hint=null;
+  const showWhy = why && p!==0 && $('#optWhy').checked;
+  log(`${NAMES[p]} ${leading?(p===0?'lead':'leads'):(p===0?'play':'plays')} ${cardSpan(c)}${showWhy?` <i>${why}</i>`:''}`);
+  if(c.s==='S' && !G.spadesBroken){ G.spadesBroken=true; log('♠ <b>Spades are now broken.</b>'); }
+  G.turn=(p+1)%4; renderGame(); playStep();
+}
+function resolveTrick(){
+  const w=trickWinner(G.trick); G.tricks[w.p]++; G.phase='pause'; G.lastWin=w;
+  log(`➜ <b>${NAMES[w.p]} win${w.p===0?'':'s'} the trick</b> with ${cardSpan(w.c)}.`);
+  renderGame();
+  later(()=>{
+    G.trick=[]; G.leader=G.turn=w.p; G.lastWin=null;
+    if(G.hands.every(h=>h.length===0)) return endHand();
+    G.phase='play'; renderGame(); playStep();
+  }, DELAY.trick);
+}
+function scoreTeam(t){
+  let pts=0, bagsAdd=0, contract=0, took=0; const lines=[];
+  for(const s of TEAM_SEATS[t]){
+    if(G.bids[s]===0){
+      if(G.tricks[s]===0){ pts+=100; lines.push(`${NAMES[s]} made nil: +100`); }
+      else { pts-=100; bagsAdd+=G.tricks[s]; lines.push(`${NAMES[s]} broke nil (${G.tricks[s]} trick${G.tricks[s]>1?'s':''}): −100. Those tricks count as bags`); }
+    } else { contract+=G.bids[s]; took+=G.tricks[s]; }
+  }
+  if(contract>0){
+    if(took>=contract){ const over=took-contract; pts+=10*contract+over; bagsAdd+=over; lines.push(`Bid ${contract}, took ${took}: +${10*contract}${over?` +${over} (${over} bag${over>1?'s':''})`:''}`); }
+    else { pts-=10*contract; lines.push(`Bid ${contract}, took only ${took}: <b>set</b>, −${10*contract}`); }
+  }
+  let bags=G.bags[t]+bagsAdd;
+  if(bags>=10){ pts-=100; bags-=10; lines.push('Hit 10 bags: −100'); }
+  return {pts,bags,lines};
+}
+function endHand(){
+  G.phase='done';
+  const r=[scoreTeam(0),scoreTeam(1)];
+  r.forEach((x,t)=>{ G.score[t]+=x.pts; G.bags[t]=x.bags; });
+  let winner=null;
+  if(G.score[0]>=G.target || G.score[1]>=G.target || G.score[0]<=-200 || G.score[1]<=-200){
+    winner = G.score[0]===G.score[1] ? null : (G.score[0]>G.score[1]?0:1);
+    G.over=true;
+  }
+  G.summary={r,winner};
+  log(`<b>Hand over.</b> Your team ${r[0].pts>=0?'+':''}${r[0].pts}, opponents ${r[1].pts>=0?'+':''}${r[1].pts}.`);
+  renderGame();
+}
+
+function renderGame(){
+  if(!G) return;
+  const sb=$('#scoreboard');
+  sb.innerHTML = [0,1].map(t=>`<div class="scorebox"><b>${t===0?'Your team':'Opponents'}</b><br>${G.score[t]} pts · ${G.bags[t]} bag${G.bags[t]===1?'':'s'}${G.phase!=='bid'?`<br>This hand: bid ${teamBid(t)}, won ${teamTricks(t)}`:''}</div>`).join('')
+    + `<div class="small" style="grid-column:1/3">Hand ${G.handNo} · Spades ${G.spadesBroken?'<b>broken</b>':'not broken yet'} · Game to ${G.target}</div>`;
+  for(let p=0;p<4;p++){
+    const el=$('#seat-'+p);
+    const active=(G.phase==='play'&&G.turn===p)||(G.phase==='bid'&&G.bidTurn===p);
+    el.classList.toggle('active',active);
+    const bid = G.bids[p]===null ? '—' : (G.bids[p]===0?'Nil':G.bids[p]);
+    el.innerHTML=`<div class="name">${LABELS[p]}</div><div class="small">Bid ${bid} · Won ${G.tricks[p]}</div>${p!==0?`<div class="small">🂠 ${G.hands[p].length}</div>`:''}`;
+  }
+  SLOT.forEach(s=> $('#slot-'+s).innerHTML='');
+  G.trick.forEach(t=> $('#slot-'+SLOT[t.p]).appendChild(cardEl(t.c,{cls: G.lastWin&&G.lastWin===t?'win':''})));
+
+  const handEl=$('#myhand'); handEl.innerHTML='';
+  const myTurn = G.phase==='play' && G.turn===0 && G.trick.length<4;
+  const legal = myTurn ? legalMoves(G.hands[0],G.trick,G.spadesBroken) : [];
+  G.hands[0].forEach(c=>{
+    if(myTurn){
+      const b=cardEl(c,{tag:'button', cls: G.hint&&G.hint.c===c?'hint':''});
+      b.disabled=!legal.includes(c);
+      b.onclick=()=>playCard(0,c,'');
+      handEl.appendChild(b);
+    } else handEl.appendChild(cardEl(c));
+  });
+
+  const ctl=$('#controls'); ctl.innerHTML='';
+  if(G.phase==='bid' && G.bidTurn===0){
+    const partnerBid=G.bids[2];
+    ctl.innerHTML=`<p><b>Your bid:</b> how many tricks will <i>you</i> take?${partnerBid!==null?` Your partner bid ${partnerBid===0?'Nil':partnerBid}.`:''} <span class="small">(0 = Nil)</span></p>`;
+    const grid=document.createElement('div'); grid.className='bidgrid';
+    for(let b=0;b<=13;b++){ const btn=document.createElement('button'); btn.textContent=b===0?'Nil':b; btn.onclick=()=>makeBid(0,b); grid.appendChild(btn); }
+    const sug=document.createElement('button'); sug.className='btn'; sug.textContent='Suggest a bid';
+    const box=document.createElement('div');
+    sug.onclick=()=>{ const e=estimateBid(G.hands[0]); box.className='feedback ok'; box.innerHTML=`<b>Counting method: about ${e.bid}</b> (raw ${e.raw})<ul>${e.notes.map(n=>`<li>${n}</li>`).join('')||'<li>No sure tricks. Consider a low bid, or nil if your cards are all low.</li>'}</ul>`; };
+    ctl.append(grid,sug,box);
+  } else if(G.phase==='bid'){
+    ctl.innerHTML=`<p class="small">${NAMES[G.bidTurn]} is bidding…</p>`;
+  } else if(myTurn){
+    const leading=G.trick.length===0;
+    const msg = leading ? (G.spadesBroken||G.hands[0].every(c=>c.s==='S') ? 'You lead. Any card is legal.' : 'You lead. No spades until they\'re broken.')
+      : (G.hands[0].some(c=>c.s===G.trick[0].c.s) ? `You must follow ${SUIT_NAME[G.trick[0].c.s]}.` : `You're out of ${SUIT_NAME[G.trick[0].c.s]}, so you can play anything.`);
+    ctl.innerHTML=`<p><b>Your turn.</b> ${msg}</p>`;
+    const hb=document.createElement('button'); hb.className='btn'; hb.textContent='💡 Hint';
+    hb.onclick=()=>{ G.hint=choosePlay(0); renderGame(); };
+    ctl.appendChild(hb);
+    if(G.hint){ const box=document.createElement('div'); box.className='feedback ok'; box.innerHTML=`Basic strategy says ${cardSpan(G.hint.c)}: ${G.hint.why}`; ctl.appendChild(box); }
+  } else if(G.phase==='play'){
+    ctl.innerHTML=`<p class="small">${NAMES[G.turn]} is thinking…</p>`;
+  } else if(G.phase==='done' && G.summary){
+    const {r,winner}=G.summary;
+    const box=document.createElement('div'); box.className='feedback '+(r[0].pts>=r[1].pts?'best':'bad');
+    box.innerHTML=`<b>Hand ${G.handNo} results</b><br><u>Your team</u>: ${r[0].lines.join('; ')} → <b>${r[0].pts>=0?'+':''}${r[0].pts}</b><br><u>Opponents</u>: ${r[1].lines.join('; ')} → <b>${r[1].pts>=0?'+':''}${r[1].pts}</b>`
+      + (G.over ? `<br><br><b>${winner===null?'It\'s a tie!':winner===0?'🏆 Your team wins the game!':'The opponents win the game.'}</b>` : '');
+    const nb=document.createElement('button'); nb.className='btn primary'; nb.style.marginTop='.6rem';
+    nb.textContent = G.over ? 'New game' : 'Next hand';
+    nb.onclick = ()=>{ if(G.over) newGame(); else { G.dealer=(G.dealer+1)%4; newHand(); } };
+    ctl.append(box,nb);
+  }
+
+  const lg=$('#log'); lg.innerHTML=G.log.slice(-60).map(x=>`<div>${x}</div>`).join(''); lg.scrollTop=lg.scrollHeight;
+}
+$('#btnNewGame').onclick=newGame;
+$('#optTarget').onchange=()=>{ if(G){ G.target=+$('#optTarget').value; renderGame(); } };
+$('#optAuto').onchange=()=>{ if(G && G.phase==='play' && G.turn===0){ G.hint=$('#optAuto').checked?choosePlay(0):null; renderGame(); } };
+</script>
+</body>
+</html>
